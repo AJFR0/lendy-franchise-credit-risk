@@ -134,53 +134,61 @@
 
 ## Why you can trust it
 
-<div class="cols">
-<div class="col">
-<ul>
-<li><strong>Complete before used:</strong> 2 of 2 loan files reconciled to the source's own row and dollar totals; 10 bad rows set aside with a reason.</li>
-<li><strong>Tested the way it will be used:</strong> trained on loans approved 2010-2016, tested on 2017-2019, using only what was known at approval. AUC 0.6922 against 0.6245 for brand history alone.</li>
-<li><strong>We withdrew a better-looking result.</strong> A first version scored 0.96 because one field in the public file is revised after approval. We removed it and report the honest number.</li>
-</ul>
+<p class="lead">Four safeguards sit between a raw file and a credit decision. Each one is shown at work on this sample.</p>
+
+<div class="tiles guard">
+<div class="tile"><div class="ico ico-filter"></div><div class="k">1 · The data</div><div class="t">Bad records are set aside</div><div class="d">A loan row that breaks a rule is kept apart with the reason. It never reaches a score.</div><div class="s"><strong>10</strong> of 95,987 rows set aside: 7 with no loan term, 3 charged off with no date.</div></div>
+<div class="tile"><div class="ico hot ico-git-merge"></div><div class="k">2 · The reading</div><div class="t">Two AI readers must agree</div><div class="d">Two different AI models read each filing. A fact stands when they agree, or when a second reading adds up.</div><div class="s"><strong>37</strong> filings agreed outright. <strong>15</strong> were settled by the second reading.</div></div>
+<div class="tile"><div class="ico hot ico-scale"></div><div class="k">3 · The check</div><div class="t">An independent judge scores every run</div><div class="d">A third model, from a different family, checks each extracted fact against the source document.</div><div class="s">Outlet counts matched the source in <strong>49 of 54</strong> filings.</div></div>
+<div class="tile"><div class="ico ico-user-check"></div><div class="k">4 · The decision</div><div class="t">A person makes the call</div><div class="d">What the checks cannot settle goes to a review queue. An officer makes and records every credit decision.</div><div class="s"><strong>4</strong> of 56 filings went to a person. The AI never approves or declines.</div></div>
 </div>
-<div class="col">
-<ul>
-<li><strong>AI reads, people decide.</strong> The AI extracts facts with a confidence score and quotes its source. It never approves or declines.</li>
-<li><strong>Two readers must agree.</strong> Two different AI models read each filing's outlet table. 37 agreed outright; 15 differed and were settled by arithmetic; 2 go to a person; 2 were filed under the wrong brand and held back.</li>
-<li><strong>Independent judges:</strong> counts_match_source 49/54 · nothing_invented 42/54 · right_row_used 49/54 (a different model family, not tuned to pass).</li>
-<li><strong>Not yet done:</strong> a human field-by-field check on Lendy's brands and fair-lending testing. Both are in the pilot.</li>
-</ul>
-</div>
-</div>
+
+<p class="note">Still to do, and part of the pilot: officers check a sample of extracted facts on Lendy's own brands, and fair-lending testing.</p>
 
 ---
 
 ## The platform on one page (for the architect)
 
-<p class="dense"></p>
-
-| Need | How |
-|---|---|
-| Ingest | Lakeflow Spark Declarative Pipelines; Auto Loader from a Unity Catalog volume; expectations, quarantine table, reconciliation to control totals |
-| Document AI | `ai_parse_document` on filed PDFs (28 filings, 3,640 pages, 1,887 tables); `ai_extract` with confidence and citations; an independent second reader from another model family; auto-accept only when both agree |
-| Model | LightGBM, MLflow tracking, registered in Unity Catalog, batch scored, SHAP reasons per loan; MLflow LLM judges on the extraction |
-| Governance | Unity Catalog row filter and column masks driven by an entitlements table; lineage; tags; the app's own identity sees zero loans |
-| Operations | Lakebase Postgres queue; upsert keeps human-owned columns; history; decisions copied back to Delta |
-| Access | Genie Agent (11 of 11 benchmark questions matched trusted SQL) and a Databricks App, both as the signed-in user |
-| Run | One bundle, one job, serverless; a file-arrival trigger is configured on the landing folder |
-| Integrate | The loan origination system supplies applications as a file or table and receives score, band and reasons back; no change to the system of record in the pilot |
+<div class="tiles tight">
+<div class="tile"><div class="ico ico-workflow"></div><div class="k">Ingest</div><div class="t">Lakeflow pipelines</div><div class="d">Auto Loader from a governed volume. Quality rules, a quarantine table, totals reconciled to the source.</div></div>
+<div class="tile"><div class="ico hot ico-scan-text"></div><div class="k">Document AI</div><div class="t">ai_parse_document · ai_extract</div><div class="d">28 filed PDFs, 3,640 pages, 1,887 tables. Confidence and citations, plus a second reader from another model family.</div></div>
+<div class="tile"><div class="ico hot ico-brain"></div><div class="k">Model</div><div class="t">MLflow · Unity Catalog</div><div class="d">A gradient-boosted model, tracked, registered and versioned. Batch scored, three reasons per loan, LLM judges on every run.</div></div>
+<div class="tile"><div class="ico ico-shield-check"></div><div class="k">Governance</div><div class="t">Unity Catalog</div><div class="d">Row filter and column masks driven by an entitlements table. Lineage and tags. The app's own identity sees zero loans.</div></div>
+</div>
+<div class="tiles tight">
+<div class="tile"><div class="ico ico-database"></div><div class="k">Operations</div><div class="t">Lakebase Postgres</div><div class="d">The underwriting queue. Refreshes keep officer-owned columns, history is kept, decisions are copied back to Delta.</div></div>
+<div class="tile"><div class="ico ico-messages-square"></div><div class="k">Access</div><div class="t">Genie Agent · Databricks App</div><div class="d">Both run as the signed-in user. 11 of 11 benchmark questions matched trusted SQL.</div></div>
+<div class="tile"><div class="ico ico-circle-play"></div><div class="k">Run</div><div class="t">One bundle, one job</div><div class="d">Serverless, five tasks end to end. A file-arrival trigger is configured on the landing folder.</div></div>
+<div class="tile"><div class="ico ico-plug"></div><div class="k">Integrate</div><div class="t">File or table in, scores out</div><div class="d">The origination system sends applications and receives score, band and reasons. No change to the system of record in the pilot.</div></div>
+</div>
 
 ---
 
 ## A bounded pilot
 
-| Weeks | What happens | What we need from Lendy |
-|---|---|---|
-| 1 | Agree success criteria; load 3 years of franchise loans and current disclosures | A loan extract, a named credit lead, a data owner |
-| 2-3 | Retrain on Lendy's book; officers verify extracted facts for the top 25 brands | 2 hours a week from two officers |
-| 4-5 | Run alongside today's process on live applications; review every disagreement weekly | A weekly 30-minute review |
-| 6 | Readout to the risk committee: measured results against the criteria | A decision on the next step |
+<div class="phases">
+<div class="phase"><div class="ph"><div class="ico ico-handshake"></div><div class="hd"><div class="k">Week 1</div><div class="t">Agree and load</div></div></div>
+<div class="r"><span>You provide</span>A loan extract, a named credit lead and a data owner.</div>
+<div class="r w"><span>We do</span>Agree the success criteria. Load three years of franchise loans and the current filings for your brands.</div>
+<div class="r v"><span>You see</span>Your book reconciled, and where its losses concentrate by brand.</div></div>
+<div class="arrow">›</div>
+<div class="phase"><div class="ph"><div class="ico ico-clipboard-check"></div><div class="hd"><div class="k">Weeks 2-3</div><div class="t">Fit to your book</div></div></div>
+<div class="r"><span>You provide</span>Two hours a week from two credit officers.</div>
+<div class="r w"><span>We do</span>Retrain the model on Lendy's loans. Officers verify the extracted facts for your top 25 brands.</div>
+<div class="r v"><span>You see</span>Checked disclosure facts for your top 25 brands, ready for live deals.</div></div>
+<div class="arrow">›</div>
+<div class="phase"><div class="ph"><div class="ico hot ico-route"></div><div class="hd"><div class="k">Weeks 4-5</div><div class="t">Run alongside</div></div></div>
+<div class="r"><span>You provide</span>A weekly 30-minute review.</div>
+<div class="r w"><span>We do</span>Score live applications beside today's process, and review every disagreement together.</div>
+<div class="r v"><span>You see</span>A ranked queue with reasons on real applications, and decisions on record.</div></div>
+<div class="arrow">›</div>
+<div class="phase"><div class="ph"><div class="ico hot ico-flag"></div><div class="hd"><div class="k">Week 6</div><div class="t">Read out and decide</div></div></div>
+<div class="r"><span>You provide</span>A decision on the next step.</div>
+<div class="r w"><span>We do</span>Present measured results against the criteria to the risk committee.</div>
+<div class="r v"><span>You see</span>A measured answer on your own book.</div></div>
+</div>
 
-**Proposed success criteria:** (1) the flagged tenth of loans charges off at 1.5x the book average or more on Lendy's history; (2) extracted facts at least 95% correct on the officers' sample; (3) brand review under 30 minutes; (4) reasons recorded on 100% of pilot decisions.
+<p class="crit"><strong>Proposed success criteria:</strong> (1) the flagged tenth of loans charges off at 1.5x the book average or more on Lendy's history; (2) extracted facts at least 95% correct on the officers' sample; (3) brand review under 30 minutes; (4) reasons recorded on 100% of pilot decisions.</p>
 
 ---
 

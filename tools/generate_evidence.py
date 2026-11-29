@@ -165,6 +165,10 @@ def f02():
     HEAD.update(pdf_accepted=pa[0])
     d = one(f"SELECT loan_files, loan_files_reconciled, quarantined_loans, clean_loans + quarantined_loans, brands_with_accepted_fdd FROM {T}.gold_data_health")
     HEAD.update(loan_files=d[0], loan_files_reconciled=d[1], quarantined=d[2], loans_landed=d[3], brands_with_fdd=d[4])
+    # the quarantine reasons in plain words, for the deck
+    plain = {"missing_or_zero_term": "with no loan term", "chargeoff_without_date": "charged off with no date"}
+    qr = sql(f"SELECT quarantine_reason, count(*) FROM {T}.quarantine_loans GROUP BY 1 ORDER BY 2 DESC")[1]
+    HEAD.update(quarantine_text=", ".join(f"{r[1]} {plain.get(r[0], str(r[0]).replace('_', ' '))}" for r in qr))
     body = f"""## Completeness: does what landed match what the source said it sent? (gold_load_reconciliation)
 {q(f"SELECT file_name, expected_rows, landed_rows, clean_rows, quarantined_rows, cast(expected_amount AS DECIMAL(18,0)) AS expected_usd, cast(landed_amount AS DECIMAL(18,0)) AS landed_usd, status FROM {T}.gold_load_reconciliation ORDER BY 1")}
 

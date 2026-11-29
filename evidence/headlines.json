@@ -59,6 +59,7 @@
  "pending_low": "2146",
  "pending_medium": "870",
  "pending_musd": "2165.2",
+ "quarantine_text": "7 with no loan term, 3 charged off with no date",
  "quarantined": "10",
  "rate": "9.9",
  "resolved": "46859",

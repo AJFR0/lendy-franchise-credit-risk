@@ -1,6 +1,6 @@
 # Data quality and completeness
 
-Generated 2026-11-29 21:01 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 23:41 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the load is reconciled to source control totals, bad records are kept with a reason, and FDD filings that fail a check are held out of gold.
 
