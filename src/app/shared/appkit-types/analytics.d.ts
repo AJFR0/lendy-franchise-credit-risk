@@ -77,6 +77,75 @@ declare module "@databricks/appkit-ui/react" {
           model_version: string;
         }>;
       };
+    filing_elements: {
+        name: "filing_elements";
+        parameters: {
+          /** STRING - use sql.string() */
+          file_name: SQLStringMarker;
+        };
+        result: Array<{
+          /** @sqlType STRING */
+          element_type: string;
+          /** @sqlType BIGINT */
+          elements: number;
+        }>;
+      };
+    filing_fields: {
+        name: "filing_fields";
+        parameters: {
+          /** STRING - use sql.string() */
+          file_name: SQLStringMarker;
+        };
+        result: Array<{
+          /** @sqlType STRING */
+          field: string;
+          /** @sqlType STRING */
+          value: string;
+          /** @sqlType DOUBLE */
+          confidence: number;
+          /** @sqlType STRING */
+          second_value: string;
+          /** @sqlType STRING */
+          second_reader_model: string;
+          /** @sqlType STRING */
+          cited_text: string;
+        }>;
+      };
+    filing_parse: {
+        name: "filing_parse";
+        parameters: {
+          /** STRING - use sql.string() */
+          file_name: SQLStringMarker;
+        };
+        result: Array<{
+          /** pdf (parsed by ai_parse_document) or text (pre-extracted) */
+          source_format: string;
+          /** @sqlType INT */
+          pages_parsed: number;
+          /** @sqlType INT */
+          elements: number;
+          /** @sqlType INT */
+          tables: number;
+          /** @sqlType STRING */
+          parse_error: string;
+          /** @sqlType INT */
+          doc_chars: number;
+          /** @sqlType INT */
+          item3_chars: number;
+          /** @sqlType INT */
+          item5_chars: number;
+          /** @sqlType INT */
+          item6_chars: number;
+          /** @sqlType INT */
+          item7_chars: number;
+          /** @sqlType INT */
+          item19_chars: number;
+          /** @sqlType INT */
+          item20_chars: number;
+          /** @sqlType STRING */
+          item20_text: string;
+        }>;
+      };
     model_metrics: {
         name: "model_metrics";
         parameters: Record<string, never>;

@@ -5,6 +5,7 @@ import { Menu, UserRound } from 'lucide-react';
 import { PortfolioPage } from './pages/portfolio/PortfolioPage';
 import { QueuePage } from './pages/queue/QueuePage';
 import { RegistryPage } from './pages/registry/RegistryPage';
+import { FilingPage } from './pages/registry/FilingPage';
 import { GeniePage } from './pages/genie/GeniePage';
 import { useMe } from './lib/useMe';
 
@@ -93,6 +94,7 @@ const router = createBrowserRouter([
       { path: '/', element: <PortfolioPage /> },
       { path: '/queue', element: <QueuePage /> },
       { path: '/registry', element: <RegistryPage /> },
+      { path: '/registry/filing', element: <FilingPage /> },
       { path: '/genie', element: <GeniePage /> },
     ],
   },

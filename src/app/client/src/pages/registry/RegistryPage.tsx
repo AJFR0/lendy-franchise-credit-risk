@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Skeleton, useAnalyticsQuery } from '@databricks/appkit-ui/react';
 import { ArrowRight, ChevronDown, ChevronRight, FileText, FileUp, ScanText } from 'lucide-react';
 import { Band, Chip, EmptyNote, ErrorNote, Meter, PageHeader, Source, Status, Th } from '../../components/ui-bits';
@@ -210,6 +211,9 @@ export function RegistryPage() {
                                 </div>
                                 {isCurrent && r.fdd_risk_reasons && <div className="mt-1 text-xs">Risk tier reasons: {r.fdd_risk_reasons}</div>}
                                 {!isCurrent && <div className="mt-1 text-xs text-muted-foreground">Older filing: kept for the trend, not used for the risk tier.</div>}
+                                <Link to={`/registry/filing?file=${encodeURIComponent(r.file_name)}`} className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary">
+                                  See how this filing was read <ArrowRight className="h-4 w-4" />
+                                </Link>
                               </div>
                             </div>
                           </td>

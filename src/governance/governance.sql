@@ -55,5 +55,11 @@ GRANT SELECT ON TABLE lendy_catalog.main.gold_model_metrics TO `ad7eebe1-7826-43
 GRANT SELECT ON TABLE lendy_catalog.main.gold_franchise_risk_profile TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.silver_franchise_registry TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.gold_data_health TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+-- the filing detail screen: parser output, located Items, both readers
+GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_parsed TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_text TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_items TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_facts TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_second_reading TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_region_filter TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_mask_borrower TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
