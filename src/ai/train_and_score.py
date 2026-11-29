@@ -21,7 +21,7 @@ CAT, SCH = dbutils.widgets.get("catalog"), dbutils.widgets.get("schema")
 FQ = f"{CAT}.{SCH}"
 MODEL_NAME = f"{FQ}.franchise_default_model"
 TRAIN_FY, TEST_FY = (2010, 2016), (2017, 2019)
-SMOOTH_K = 10  # pulls a brand's prior rate toward the portfolio rate
+SMOOTH_K = 10  # shrink brand rate to portfolio rate
 
 # COMMAND ----------
 raw = spark.table(f"{FQ}.gold_loan_features").toPandas()
