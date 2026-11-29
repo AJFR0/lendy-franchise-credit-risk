@@ -11,10 +11,12 @@ variables:
     default: main
   warehouse_id:
     default: efe967d0aa70bc81
+  extract_endpoint:
+    description: Foundation model endpoint used for FDD fact extraction
+    default: databricks-claude-sonnet-4-5
 
 targets:
   dev:
     default: true
-    mode: development
     workspace:
       profile: lendy

@@ -4,3 +4,9 @@
 |---|---|---|
 | 2026-11-29 | Planned the build with an AI coding agent (Isaac / Claude Code): read the FE Bar FAQ, field guide and prompt pack; chose a three-checkpoint flow instead of running the 17 prompts verbatim | Plan approved |
 | 2026-11-29 | Workspace recon (read-only): `lendy_catalog.main` empty, one serverless SQL warehouse, no pipelines, apps or Lakebase projects, foundation model endpoints available | Clean starting point |
+| 2026-11-29 | Landed public data: 95,987 franchise-coded SBA 7(a) loans (2 files) + FDD text filings + manifest into the UC volume | Volume populated |
+| 2026-11-29 | Pipeline v1: bronze (Auto Loader) → silver loans with expectations and quarantine | 10 real rows quarantined (7 zero/missing term, 3 charge-offs without a date) |
+| 2026-11-29 | First pipeline run failed: a `.gitkeep` placeholder in the pipeline folder is not a valid source file | Removed; rerun green |
+| 2026-11-29 | FDD section locator v1 (first line-start "ITEM 20") matched cover-page boilerplate, not the Item body: 0 of 18 real bodies | Rewrote to anchor on the official Item titles and the distance to the next Item: 16 of 18 bodies found |
+| 2026-11-29 | UDF failed in the pipeline: workers could not import a helper module | Moved the logic inside the UDF |
+| 2026-11-29 | Extraction results looked wrong (a 2017 filing reporting 2021 outlets). Checked the source text: the model was right, the dataset was wrong. All 11 Minnesota files were catalogued under the wrong brand (the "Orangetheory" file is another franchisor's FDD) | Re-selected filings by document content, added a `brand_verified` gate (franchisor named in the document must match the catalogued brand), kept 2 mislabeled files as a real negative test: 26 of 28 verified, 2 flagged |

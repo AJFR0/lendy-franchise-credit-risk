@@ -1,0 +1,29 @@
+file_name,expected_brand,sba_name_regex,doc_name_regex,source_archive
+2018_LearningRx_Training_Camp_5355_Clean_FDD_pdf.txt,Firehouse Subs,FIREHOUSE,FIREHOUSE,Minnesota.zip
+2016_Chick_fil_A_License_Program_4118_FDD_Clean_pdf.txt,Domino's Pizza,DOMINO,DOMINO,Minnesota.zip
+2015_Intelligent_Office_3864_Clean_FDD_pdf.txt,Sport Clips,SPORTS? CLIPS,SPORT CLIPS,Minnesota.zip
+2022_No_H20_9934_Clean_FDD_pdf.txt,Christian Brothers Automotive,CHRISTIAN BROTHERS,CHRISTIAN BROTHERS,Minnesota.zip
+2018_NITELITES_7989_AR_Certification_pdf.txt,Snap Fitness,SNAP FITNESS,SNAP FITNESS,Minnesota.zip
+2020_Maid_Brigade_4486_nan_pdf.txt,Right at Home,RIGHT AT HOME,RIGHT AT HOME,Minnesota.zip
+2020_Wayback_Burgers_8706_REDLINED_FDD_pdf.txt,FYZICAL Therapy & Balance Centers,FYZICAL,FYZICAL,Minnesota.zip
+2022_goGLOW_9956_Clean_FDD_pdf.txt,Goldfish Swim School,GOLDFISH SWIM,GOLDFISH,Minnesota.zip
+2015_Precision_Door_Service_5125_nan_pdf.txt,360 Painting,360.? ?PAINTING,360.? ?PAINTING,Minnesota.zip
+2016_Right_at_Home_4053_Blackline_pdf.txt,Zoup!,ZOUP,ZOUP,Minnesota.zip
+2022_The_Tutoring_Center_6718_nan_pdf.txt,MassageLuxe,MASSAGE ?LUXE,MASSAGE ?LUXE,Minnesota.zip
+2018_NITELITES_7989_AR_FDD_redline_pdf.txt,Elements Massage,ELEMENTS (THERAPEUTIC )?MASSAGE,ELEMENTS,Minnesota.zip
+2016_Hotel_RL_7702_nan_pdf.txt,Fleet Feet,FLEET FEET,FLEET FEET,Minnesota.zip
+2021_The_Alternative_Board_3681_nan_pdf.txt,TeamLogic IT,TEAMLOGIC,TEAMLOGIC,Minnesota.zip
+2021_Johnstone_Supply_10013_Franchise_Disclosure_Document_pdf.txt,Experimac,EXPERIMAC,EXPERIMAC,Minnesota.zip
+2022_Paul_Davis_Restoration_3732_nan_pdf.txt,Blo Blow Dry Bar,BLO BLOW,BLO BLOW,Minnesota.zip
+2018_Multivista_7336_nan_pdf.txt,Wayback Burgers,WAYBACK,WAYBACK|JAKE,Minnesota.zip
+2018_Pita_Pit_4350_AR_Redlined_FDD_pdf.txt,Row House,ROW HOUSE,ROW HOUSE,Minnesota.zip
+2016_Money_Mailer_4379_FDD_Redlined_pdf.txt,H&R Block,H ?& ?R BLOCK,H ?& ?R BLOCK,Minnesota.zip
+2017_OrangeTheory_Unit_7402_Redline_FDD_pdf.txt,Orangetheory Fitness,ORANGE ?THEORY,ORANGE ?THEORY,Minnesota.zip
+2016_SERVPRO_7678_2016_Blackline_FDD_pdf.txt,Servpro,SERVPRO,SERVPRO,Minnesota.zip
+Big_Blue_Swim_School_Franchising_LLC_442919_pdf.txt,Big Blue Swim School,BIG BLUE SWIM,BIG BLUE,Illinois.zip
+Bonchon_Franchise_LLC_433724_pdf.txt,Bonchon,BONCHON,BONCHON,Illinois.zip
+Hobby_Town_Unlimited_Inc_408431_pdf.txt,HobbyTown,HOBBY ?TOWN,HOBBY ?TOWN,Illinois.zip
+Molly_s_Cupcakes_Franchising_LLC_465324_pdf.txt,Molly's Cupcakes,MOLLY.?S CUPCAKES,MOLLY.?S CUPCAKES,Illinois.zip
+Pillar_To_Post_Inc_437961_pdf.txt,Pillar To Post,PILLAR TO POST,PILLAR TO POST,Illinois.zip
+Restore_Franchising_LLC_445621_pdf.txt,Restore Hyper Wellness,RESTORE HYPER,RESTORE,Illinois.zip
+Vision_Source_LLC_433620_pdf.txt,Vision Source,VISION SOURCE,VISION SOURCE,Illinois.zip

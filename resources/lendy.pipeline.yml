@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    lendy_pipeline:
+      name: lendy-franchise-credit-pipeline
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+      serverless: true
+      continuous: false
+      channel: current
+      root_path: ../src/pipeline
+      libraries:
+        - glob:
+            include: ../src/pipeline/**
+      configuration:
+        landing_path: /Volumes/${var.catalog}/${var.schema}/landing
+        extract_endpoint: ${var.extract_endpoint}
