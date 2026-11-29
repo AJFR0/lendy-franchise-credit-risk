@@ -24,3 +24,11 @@ resources:
             warehouse_id: ${var.warehouse_id}
             file:
               path: ../src/governance/governance.sql
+        - task_key: sync_underwriting_queue
+          depends_on:
+            - task_key: apply_governance
+          notebook_task:
+            notebook_path: ../src/serve/sync_underwriting_queue.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
