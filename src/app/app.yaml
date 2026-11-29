@@ -6,3 +6,6 @@ env:
     valueFrom: genie-space
   - name: LAKEBASE_ENDPOINT
     valueFrom: postgres
+
+  - name: DATABRICKS_VOLUME_FILES
+    value: /Volumes/lendy_catalog/main/landing

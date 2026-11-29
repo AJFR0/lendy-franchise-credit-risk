@@ -248,7 +248,8 @@
             "Before init, verify your Unity Catalog volume exists and you have WRITE_VOLUME permission"
           ]
         }
-      }
+      },
+      "requiredByTemplate": true
     },
     "genie": {
       "name": "genie",

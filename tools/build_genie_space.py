@@ -1,6 +1,8 @@
 """Build the Genie Agent definition (src/genie/space.json) from src/genie/questions.json.
-IDs are derived from the text so the file is reproducible. Create or update with:
+IDs are derived from the text so the file is reproducible. Create with:
   databricks genie create-space <warehouse_id> "$(cat src/genie/space.json)" --title "Lendy franchise credit risk" --profile lendy
+Update an existing agent with:
+  databricks genie update-space <space_id> --serialized-space "$(cat src/genie/space.json)" --profile lendy
 """
 import hashlib, json, os
 
@@ -24,6 +26,9 @@ instructions = [
     "Pending loans = loan_status 'COMMIT' (approved, not yet disbursed). These are the underwriting queue. Open loans with withheld status are 'EXEMPT'.",
     "Risk band (High, Medium, Low) comes from the default model's default_probability. FDD risk tier (High, Medium, Low, 'No FDD on file') comes from the brand's disclosure document. They are different things; say which one you used.",
     "For brand-level questions use gold_franchise_risk_profile (one row per brand). For loan-level questions use gold_loan_scores (one row per loan). For totals by year, region or industry use gold_portfolio_summary.",
+    "Decisions made by credit officers on pending loans are in gold_underwriting_decisions (one row per pending loan; decision = PENDING_REVIEW until someone decides). Use it for questions about what has been approved, declined or restructured.",
+    "Data completeness questions (did the load reconcile, were files complete) are answered from gold_load_reconciliation: status RECONCILED or BREAK per loan file.",
+    "Outlet exit rate (outlet_exit_rate in gold_franchise_risk_profile) = franchised outlets that were terminated, not renewed, reacquired or ceased operating in the latest year of the brand's disclosure document, divided by outlets at the start of that year.",
     "Amounts are US dollars. Rates are fractions between 0 and 1; show them as percentages in the answer text.",
     "Model performance may only be judged on data_split = 'test'. Do not describe charge-off rates on training rows as model accuracy.",
     "Do not give lending advice on an individual loan beyond the stored reasons (reason_1 to reason_3 and fdd_risk_reasons). If asked for borrower identity, say it is not held in this dataset.",
@@ -48,6 +53,11 @@ space = {
             ("default_probability", dict(synonyms=["PD", "score", "probability of default"])),
             ("loan_id", dict(exclude=True)))},
         {"identifier": T + "gold_portfolio_summary"},
+        {"identifier": T + "gold_underwriting_decisions", "column_configs": cols(
+            ("decision", dict(enable_format_assistance=True, enable_entity_matching=True, description=["PENDING_REVIEW, APPROVED_TO_FUND, DECLINED or RESTRUCTURE, recorded by a credit officer in the underwriting queue"])),
+            ("risk_band", dict(enable_format_assistance=True, enable_entity_matching=True)),
+            ("loan_id", dict(exclude=True)))},
+        {"identifier": T + "gold_load_reconciliation"},
     ], key=lambda t: t["identifier"])},
     "instructions": {
         "text_instructions": [{"id": hid("text", "instructions"), "content": instructions}],

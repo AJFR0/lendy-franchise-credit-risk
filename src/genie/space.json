@@ -88,6 +88,9 @@
     ]
    },
    {
+    "identifier": "lendy_catalog.main.gold_load_reconciliation"
+   },
+   {
     "identifier": "lendy_catalog.main.gold_loan_scores",
     "column_configs": [
      {
@@ -134,6 +137,28 @@
    },
    {
     "identifier": "lendy_catalog.main.gold_portfolio_summary"
+   },
+   {
+    "identifier": "lendy_catalog.main.gold_underwriting_decisions",
+    "column_configs": [
+     {
+      "column_name": "decision",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true,
+      "description": [
+       "PENDING_REVIEW, APPROVED_TO_FUND, DECLINED or RESTRUCTURE, recorded by a credit officer in the underwriting queue"
+      ]
+     },
+     {
+      "column_name": "loan_id",
+      "exclude": true
+     },
+     {
+      "column_name": "risk_band",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     }
+    ]
    }
   ]
  },
@@ -147,6 +172,9 @@
      "Pending loans = loan_status 'COMMIT' (approved, not yet disbursed). These are the underwriting queue. Open loans with withheld status are 'EXEMPT'.",
      "Risk band (High, Medium, Low) comes from the default model's default_probability. FDD risk tier (High, Medium, Low, 'No FDD on file') comes from the brand's disclosure document. They are different things; say which one you used.",
      "For brand-level questions use gold_franchise_risk_profile (one row per brand). For loan-level questions use gold_loan_scores (one row per loan). For totals by year, region or industry use gold_portfolio_summary.",
+     "Decisions made by credit officers on pending loans are in gold_underwriting_decisions (one row per pending loan; decision = PENDING_REVIEW until someone decides). Use it for questions about what has been approved, declined or restructured.",
+     "Data completeness questions (did the load reconcile, were files complete) are answered from gold_load_reconciliation: status RECONCILED or BREAK per loan file.",
+     "Outlet exit rate (outlet_exit_rate in gold_franchise_risk_profile) = franchised outlets that were terminated, not renewed, reacquired or ceased operating in the latest year of the brand's disclosure document, divided by outlets at the start of that year.",
      "Amounts are US dollars. Rates are fractions between 0 and 1; show them as percentages in the answer text.",
      "Model performance may only be judged on data_split = 'test'. Do not describe charge-off rates on training rows as model accuracy.",
      "Do not give lending advice on an individual loan beyond the stored reasons (reason_1 to reason_3 and fdd_risk_reasons). If asked for borrower identity, say it is not held in this dataset."
@@ -211,6 +239,34 @@
  },
  "benchmarks": {
   "questions": [
+   {
+    "id": "042d0d87e6774ca9942fe732b8526076",
+    "question": [
+     "Which 5 brands lost the largest share of franchised outlets in their latest disclosure document?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT brand_name, outlet_exit_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE has_fdd ORDER BY outlet_exit_rate DESC, brand_name LIMIT 5"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "12677866795b33fa5a9e34612fac4868",
+    "question": [
+     "How many pending High-risk loans have a decision recorded, by decision?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT decision, COUNT(*) AS loans FROM lendy_catalog.main.gold_underwriting_decisions WHERE risk_band = 'High' AND decision <> 'PENDING_REVIEW' GROUP BY decision ORDER BY decision"
+      ]
+     }
+    ]
+   },
    {
     "id": "335c55f14643b99d405b4201757bbc51",
     "question": [
@@ -291,6 +347,20 @@
       "format": "SQL",
       "content": [
        "SELECT risk_band, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE data_split = 'test' GROUP BY risk_band ORDER BY risk_band"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e87a445a1ca10850505562d35aceb548",
+    "question": [
+     "Did every loan file reconcile with its control totals?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT COUNT(*) AS loan_files, COUNT_IF(status = 'RECONCILED') AS reconciled_files, COUNT_IF(status = 'BREAK') AS break_files FROM lendy_catalog.main.gold_load_reconciliation"
       ]
      }
     ]

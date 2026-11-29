@@ -12,7 +12,7 @@ WITH names AS (
 matched AS (
   SELECT n.franchise_name_raw, n.clean_name, m.expected_brand,
          row_number() OVER (PARTITION BY n.franchise_name_raw ORDER BY length(m.sba_name_regex) DESC) AS rn
-  FROM names n LEFT JOIN bronze_fdd_manifest m ON upper(n.franchise_name_raw) RLIKE m.sba_name_regex
+  FROM names n LEFT JOIN (SELECT DISTINCT expected_brand, sba_name_regex FROM bronze_fdd_manifest) m ON upper(n.franchise_name_raw) RLIKE m.sba_name_regex
 )
 SELECT franchise_name_raw, coalesce(expected_brand, initcap(clean_name)) AS brand_name,
        expected_brand IS NOT NULL AS has_fdd_pattern
@@ -35,8 +35,9 @@ WITH perf AS (
   GROUP BY b.brand_name
 ),
 fdd AS (
-  SELECT * FROM silver_franchise_registry WHERE brand_verified
-  QUALIFY row_number() OVER (PARTITION BY brand_name ORDER BY item20_year DESC) = 1
+  SELECT * FROM silver_franchise_registry WHERE review_status IN ('AUTO_ACCEPTED', 'ACCEPTED_AFTER_RECHECK')
+  -- one filing per brand: the most recent outlet year; a parsed PDF wins a tie over pre-extracted text
+  QUALIFY row_number() OVER (PARTITION BY brand_name ORDER BY item20_year DESC, source_format) = 1
 )
 SELECT p.*,
        round(p.charged_off_loans / nullif(p.resolved_loans, 0), 4) AS chargeoff_rate,
@@ -44,8 +45,10 @@ SELECT p.*,
        f.item20_year AS fdd_outlet_year, f.outlets_start, f.outlets_opened, f.terminations, f.non_renewals, f.reacquired,
        f.ceased_other, f.outlets_end, f.transfers, f.outlet_exit_rate, f.outlet_net_growth,
        f.initial_investment_low, f.initial_investment_high, f.initial_franchise_fee, f.royalty_pct, f.royalty_note,
-       f.has_financial_performance_rep, f.avg_unit_revenue, f.litigation_disclosed, f.litigation_case_count,
-       f.item20_evidence, f.file_name AS fdd_file_name, f.extract_model, f.prompt_version,
+       f.has_financial_performance_rep, f.avg_unit_revenue, f.litigation_case_count > 0 AS litigation_disclosed, f.litigation_case_count,
+       f.item20_evidence, f.file_name AS fdd_file_name, f.source_format AS fdd_source_format, f.issuance_year AS fdd_issuance_year,
+       f.review_status AS fdd_review_status, f.review_reasons AS fdd_review_reasons, f.min_outlet_confidence AS fdd_min_confidence,
+       f.extract_function, f.schema_version,
        CASE
          WHEN f.file_name IS NULL THEN 'No FDD on file'
          WHEN f.outlet_exit_rate >= 0.10 OR f.outlet_net_growth <= -0.05 THEN 'High'

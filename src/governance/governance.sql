@@ -54,5 +54,6 @@ GRANT SELECT ON TABLE lendy_catalog.main.gold_loan_scores TO `ad7eebe1-7826-4394
 GRANT SELECT ON TABLE lendy_catalog.main.gold_model_metrics TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.gold_franchise_risk_profile TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.silver_franchise_registry TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.gold_data_health TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_region_filter TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_mask_borrower TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;

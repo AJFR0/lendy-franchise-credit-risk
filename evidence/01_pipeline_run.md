@@ -1,36 +1,52 @@
 # Lakeflow pipeline run
 
-Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 21:01 UTC by tools/generate_evidence.py from the live workspace.
 
-Proves the Lakeflow Spark Declarative Pipeline ran in the workspace, with row counts per table and expectation results from its event log.
+Proves the Lakeflow pipeline ran in the workspace: row counts per table, incremental processing per update, and expectation results from its event log.
 
-Pipeline `lendy-franchise-credit-pipeline` (serverless, id `2f0d60bb-4e14-4ca3-93e5-af0e0f311daa`), latest update `4e0870c8-efbe-438f-b1fd-313cda388ed5`: **COMPLETED** (created 2026-11-29T18:17:30.690Z).
+Pipeline `lendy-franchise-credit-pipeline` (Lakeflow Spark Declarative Pipelines, serverless, id `2f0d60bb-4e14-4ca3-93e5-af0e0f311daa`). Latest update `4c6f0838-1b79-4f06-8d7d-6fb1ea5716a8`: **COMPLETED**.
 
 ## Rows per table after the run
 | table_name | rows |
 |---|---|
 | bronze_loans | 95987 |
+| bronze_loan_control | 2 |
+| bronze_fdd_pdfs | 28 |
 | bronze_fdd_docs | 28 |
-| bronze_fdd_manifest | 28 |
+| bronze_fdd_manifest | 56 |
 | silver_loans | 95977 |
 | quarantine_loans | 10 |
-| silver_fdd_sections | 28 |
-| silver_fdd_extracted | 28 |
-| silver_franchise_registry | 28 |
+| silver_fdd_parsed | 28 |
+| silver_fdd_text | 56 |
+| silver_fdd_items | 56 |
+| silver_fdd_facts | 56 |
+| silver_fdd_second_reading | 56 |
+| silver_franchise_registry | 56 |
 | silver_brand_map | 6513 |
-| gold_franchise_risk_profile | 5576 |
+| gold_franchise_risk_profile | 5564 |
 | gold_loan_features | 86262 |
 | gold_portfolio_summary | 1365 |
+| gold_load_reconciliation | 2 |
+| gold_data_health | 1 |
 
-## Expectation results recorded in the pipeline event log for this update
-Streaming tables only count rows that arrived in this update, so loan expectations show 0 when no new file landed.
+## Incremental: each update only processes what is new (last five updates, from the event log)
+Auto Loader and streaming tables mean a loan file or an FDD is ingested, parsed and extracted once. An update with no new files writes 0 rows; a new FDD costs one parse.
+| update_started | update_id | loan_rows_ingested | pdfs_parsed | filings_extracted | second_readings |
+|---|---|---|---|---|---|
+| 11-29 20:59 | 4c6f08 | 0 | 0 | 0 | 0 |
+| 11-29 20:55 | 6571e2 | 0 | 0 | 0 | 0 |
+| 11-29 20:37 | 2ba190 | 0 | 3 | 3 | 3 |
+| 11-29 20:13 | 1524b8 | 0 | 0 | 0 | 53 |
+| 11-29 20:05 | de65c5 | 0 | 0 | 0 |  |
+
+## Expectation results for the latest update (from the event log)
+Streaming tables count only rows that arrived in this update.
 | dataset | expectation | passed | failed |
 |---|---|---|---|
-| lendy_catalog.main.silver_fdd_sections | item20_found | 28 | 0 |
-| lendy_catalog.main.silver_fdd_sections | item7_found | 28 | 0 |
-| lendy_catalog.main.silver_franchise_registry | document_matches_expected_brand | 26 | 2 |
-| lendy_catalog.main.silver_franchise_registry | extraction_succeeded | 28 | 0 |
-| lendy_catalog.main.silver_franchise_registry | outlets_reconcile | 26 | 2 |
+| gold_load_reconciliation | all_files_reconciled | 2 | 0 |
+| silver_franchise_registry | document_matches_expected_brand | 54 | 2 |
+| silver_franchise_registry | extraction_succeeded | 56 | 0 |
+| silver_franchise_registry | outlet_counts_usable | 54 | 2 |
 
-Source files: `src/pipeline/01_bronze.sql`, `02_silver_loans.sql`, `03_fdd_sections_table.py`, `04_franchise_registry.sql`, `05_gold.sql`; resource `resources/lendy.pipeline.yml`.
+Source: `src/pipeline/01_bronze.sql`, `02_silver_loans.sql`, `03_fdd_parse.sql`, `03b_fdd_items.py`, `04a_fdd_extract.sql`, `04b_franchise_registry.sql`, `05_gold.sql`, `06_reconciliation.sql`; resource `resources/lendy.pipeline.yml`.
 

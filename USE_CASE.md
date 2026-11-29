@@ -45,11 +45,11 @@ Every number has its assumption next to it; replace with Lendy's own.
 
 ## 7. The data
 - Loan tape: public SBA 7(a) loan-level data (US Government work, public domain): approval date, amount, term, rate, NAICS, state, lender, franchise name/code, status (paid in full / charged off), charge-off amount. Borrower name and street address are dropped at ingest.
-- Franchise Disclosure Documents: real, publicly filed FDDs (text of state filings from a public research dataset). Not redistributed in this repo; a download script and manifest are committed instead.
+- Franchise Disclosure Documents: real, publicly filed FDDs, as PDFs from a state regulator's registry and as text from a public research dataset. Not redistributed in this repo; a download script, source URLs and manifests are committed instead.
 - Mess to handle: free-text franchise names, status codes with stray spaces, missing franchise codes, cancelled/undisbursed loans, duplicate FDD filings for one brand.
 
 ## 8. How the six stages serve the Head of Credit
-- Lakeflow: lands the loan tape and FDD files incrementally, cleans them, quarantines bad rows with a reason.
+- Lakeflow: lands the loan tape and FDD files incrementally, cleans them, quarantines bad rows with a reason, reconciles each load to source totals, and parses each new FDD once.
 - Unity Catalog: one governed home; borrower identifiers masked, regional row filter, lineage from raw file to score.
 - ML + GenAI: FDD facts extracted into the franchise registry; default probability with reason codes per loan.
 - Lakebase: the underwriting queue where officers record decision, owner and notes; refreshes never overwrite them.

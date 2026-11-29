@@ -92,7 +92,35 @@ with connect() as conn:
         history = cur.execute("SELECT count(*) FROM underwriting.queue_history").fetchone()[0]
     conn.commit()
 
+# COMMAND ----------
+# Close the loop: bring officers' decisions back to Unity Catalog so they can be analysed and asked about in Genie.
+# The officer's identity stays in Lakebase; the Delta copy carries the decision, not who made it.
+from pyspark.sql import types as T
+
+with connect() as conn:
+    with conn.cursor() as cur:
+        decided = cur.execute("""
+            SELECT loan_id, brand_name, region, project_state, gross_approval::float8, default_probability::float8, risk_band,
+                   fdd_risk_tier, decision, notes, decided_at
+            FROM underwriting.queue""").fetchall()
+schema = T.StructType([
+    T.StructField("loan_id", T.StringType()), T.StructField("brand_name", T.StringType()), T.StructField("region", T.StringType()),
+    T.StructField("project_state", T.StringType()), T.StructField("gross_approval", T.DoubleType()),
+    T.StructField("default_probability", T.DoubleType()), T.StructField("risk_band", T.StringType()),
+    T.StructField("fdd_risk_tier", T.StringType()), T.StructField("decision", T.StringType()),
+    T.StructField("notes", T.StringType()), T.StructField("decided_at", T.TimestampType())])
+ddf = spark.createDataFrame([tuple(r) for r in decided], schema)
+target = f"{FQ}.gold_underwriting_decisions"
+if spark.catalog.tableExists(target):
+    ddf.select(*spark.table(target).columns).write.mode("overwrite").insertInto(target)
+else:
+    ddf.write.saveAsTable(target)
+    spark.sql(f"COMMENT ON TABLE {target} IS 'Underwriting queue with credit officers decisions, copied back from Lakebase after each sync. One row per pending loan. decision: PENDING_REVIEW, APPROVED_TO_FUND, DECLINED or RESTRUCTURE.'")
+spark.sql(f"ALTER TABLE {target} SET ROW FILTER {FQ}.f_region_filter ON (region)")
+decisions_back = spark.table(target).count()
+
 summary = {"source_rows": len(rows), "queue_rows_before": before, "queue_rows_after": after,
-           "by_risk_band": bands, "by_decision": decisions, "history_rows": history}
+           "by_risk_band": bands, "by_decision": decisions, "history_rows": history,
+           "decisions_copied_back_to_delta": decisions_back}
 print(json.dumps(summary, indent=2))
 dbutils.notebook.exit(json.dumps(summary))

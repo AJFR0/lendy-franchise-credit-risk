@@ -22,11 +22,12 @@ def split_sections_udf(text):
     }
     # output name -> (item number, max characters passed to the model)
     items = {"item3": (3, 8000), "item5": (5, 6000), "item6": (6, 12000), "item7": (7, 12000),
-             "item19": (19, 14000), "item20": (20, 26000)}
+             "item19": (19, 14000), "item20": (20, 60000)}
     min_len, max_len = 400, 150000
 
     def starts(n):
-        pat = rf"(?i)\bITEM\s+{n}\b[\s.:\-–—]*{titles[n]}"
+        # between the number and the title: spaces, punctuation, or markup such as </u> or </td><td> from parsed PDFs
+        pat = rf"(?i)\bITEM\s+{n}\b(?:[\s.:\-–—]|</?[a-z0-9]+>)*{titles[n]}"
         return [m.start() for m in re.finditer(pat, text)]
 
     def find_item(n, cap):
@@ -41,22 +42,44 @@ def split_sections_udf(text):
             return text[s:e]
         return None
 
+    def condense_tables(section):
+        """Parsed PDFs carry tables as HTML. State-by-state tables run to hundreds of rows for large brands;
+        keep each table's header rows and everything from its first Total row, so the totals always fit."""
+        def shrink(m):
+            rows = re.findall(r"<tr>.*?</tr>", m.group(0), flags=re.S)
+            if len(rows) <= 14:
+                return m.group(0)
+            head = [r for r in rows[:3] if "<th" in r] or rows[:1]
+            first_total = next((i for i, r in enumerate(rows) if re.search(r"total", r, re.I)), None)
+            if first_total is None:
+                kept, note = rows[len(head):len(head) + 6], "<tr><td>[further rows omitted]</td></tr>"
+            else:
+                kept, note = rows[first_total:], "<tr><td>[state rows omitted; totals follow]</td></tr>"
+            return "<table>" + "".join(head) + note + "".join(kept) + "</table>"
+        return re.sub(r"<table>.*?</table>", shrink, section, flags=re.S)
+
     if not text:
         return {}
-    return {name: find_item(n, cap) for name, (n, cap) in items.items()}
+    out = {}
+    for name, (n, cap) in items.items():
+        body = find_item(n, 10 * cap)
+        if body is not None and "<table>" in body:
+            body = condense_tables(body)
+        out[name] = body[:cap] if body is not None else None
+    return out
 
 
-@dp.materialized_view(
-    name="silver_fdd_sections",
-    comment="FDD Items located inside each filing (3 litigation, 5-6 fees, 7 initial investment, 19 financial performance, 20 outlets). Null = body not found.",
+@dp.table(
+    name="silver_fdd_items",
+    comment="FDD Items located inside each filing (3 litigation, 5-6 fees, 7 initial investment, 19 financial performance, 20 outlets). Null = body not found. Streaming: each filing is processed once.",
 )
 @dp.expect("item20_found", "item20 IS NOT NULL")
 @dp.expect("item7_found", "item7 IS NOT NULL")
-def silver_fdd_sections():
-    docs = spark.read.table("bronze_fdd_docs")
+def silver_fdd_items():
+    docs = spark.readStream.table("silver_fdd_text")
     s = docs.withColumn("s", split_sections_udf("doc_text"))
     return s.select(
-        "file_name", F.length("doc_text").alias("doc_chars"),
+        "file_name", "source_format", F.length("doc_text").alias("doc_chars"),
         F.substring("doc_text", 1, 1500).alias("doc_head"),
         *[F.col("s")[k].alias(k) for k in ["item3", "item5", "item6", "item7", "item19", "item20"]],
     )

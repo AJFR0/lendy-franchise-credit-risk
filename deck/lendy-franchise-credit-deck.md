@@ -1,141 +1,194 @@
+<div class="accent-bar"></div>
+
 # Fund fewer franchise loans that fail
 
-**Lendy franchise credit desk: see the risk and the reasons before the money goes out**
-
-Prepared for the Chief Risk Officer and the Head of Credit. Prototype results are from public SBA 7(a) data, not Lendy's own book.
-
----
-
-## 1. The answer up front
-
-| | |
-|---|---|
-| **26.4%** | charge-off rate in the riskiest 10% of loans the model flagged, against **12.5%** for all test loans |
-| **$92.6M** | in 214 pending loans flagged High risk for review **before** disbursement |
-| **26 of 28** | franchise disclosure documents read and verified automatically; 2 mislabelled filings caught and held back |
-| **Every decision** | carries three written reasons and a history entry |
-
-**The ask:** a 6-week pilot on Lendy's own franchise book, with success criteria agreed in week one.
+<div class="title-sub">See the risk, the reasons and what the brand itself discloses, before the money goes out.</div>
+<div class="title-meta">Lendy franchise credit desk &nbsp;·&nbsp; for the Chief Risk Officer and the Head of Credit<br>Prototype results on public SBA 7(a) loans and state-filed Franchise Disclosure Documents, not Lendy's own book.</div>
 
 ---
 
-## 2. Franchise loans fail in patterns we can see in advance
+## The answer up front
 
-- In public SBA data, **9.9%** of resolved franchise loans were charged off: 4,627 loans, **$1.04B**.
-- It is concentrated by brand. One brand lost **68%** of its resolved loans; the brand's own disclosure showed **29%** of its franchised outlets leaving the system in a year.
-- That disclosure is public. It is also 200+ pages, so it is rarely read deal by deal.
+<div class="kpis">
+<div class="kpi hot"><div class="num">28.5%</div><div class="lbl">charge-off rate in the riskiest 10% of loans, against 12.5% for all test loans</div></div>
+<div class="kpi"><div class="num">$98.9M</div><div class="lbl">in 241 pending loans flagged High risk for review before disbursement</div></div>
+<div class="kpi"><div class="num">52 of 56</div><div class="lbl">disclosure filings read by two AI models and accepted; the rest go to a person</div></div>
+<div class="kpi"><div class="num">100%</div><div class="lbl">of scored loans carry three written reasons; every decision writes a history entry</div></div>
+</div>
 
-**Why now**
-- SBA's 2025 rules (SOP 50 10 8) reinstated the Franchise Directory and stricter underwriting: brand diligence is the lender's job again.
-- SBA reported 7(a) early defaults rising from about 0.2% to 1.01% between 2022 and 2024.
-- Every decline needs specific, documented reasons.
+<p class="lead">Your credit officers see which pending loans are most likely to fail, why, and what the franchise brand itself has disclosed, while there is still time to decline, reprice or restructure.</p>
+
+<div class="ask"><strong>The ask:</strong> a 6-week pilot on Lendy's own franchise book, with success criteria agreed in week one.</div>
 
 ---
 
-## 3. Today versus tomorrow
+## Franchise loans fail in patterns you can see in advance
+
+<div class="cols">
+<div class="col">
+<ul>
+<li><strong>9.9%</strong> of resolved franchise loans in the public data were charged off: 4,627 loans, <strong>$1.04B</strong>.</li>
+<li>Losses concentrate by brand. The worst brand lost <strong>68.1%</strong> of its resolved loans.</li>
+<li>The warning is published every year in each brand's Franchise Disclosure Document. It runs 300+ pages, so it is rarely read deal by deal.</li>
+</ul>
+<p class="sub">Why now</p>
+<ul>
+<li>SBA's 2025 rules (SOP 50 10 8) reinstated the Franchise Directory and stricter underwriting: brand diligence is the lender's job again.</li>
+<li>SBA reported 7(a) early defaults rising from about 0.2% to 1.01% between 2022 and 2024.</li>
+<li>Every decline needs specific, documented reasons.</li>
+</ul>
+</div>
+<div class="col">
+<div class="card dark">
+<h3>One brand, two public sources</h3>
+<p><strong>Dickey's Barbecue Pit</strong></p>
+<div class="big">30.2%</div>
+<p>of its resolved loans were charged off: 68 of 225, $14.6M lost.</p>
+<div class="big">22.2%</div>
+<p>of its franchised outlets left the system in 2024, by its own filed disclosure: 459 outlets down to 377.</p>
+<p>3 more loans to this brand are approved and waiting to fund today.</p>
+</div>
+</div>
+</div>
+
+---
+
+## Today versus tomorrow
 
 | Today | Tomorrow |
 |---|---|
-| Disclosure documents read by hand, rarely | Every filing read on arrival into a franchise registry, with the quoted source row |
-| Brand risk judged from memory | Brand risk tier from disclosed closures, litigation and fees, next to Lendy's own loss history |
+| Disclosure documents read by hand, rarely | Every filing read on arrival into a franchise registry, each fact shown with the row it came from |
+| Brand risk judged from memory | Brand risk tier from disclosed outlet exits, litigation and fees, next to Lendy's own loss history |
 | One generic small-business score | A franchise default probability with three reasons on every loan |
-| Decline reasons written afterwards | Decision, owner, notes and history captured in the queue as the work is done |
+| Decline reasons written afterwards | Decision, owner, note and history captured in the queue as the work is done |
+| "Is the data complete?" answered by hope | Every load reconciled to the source's own totals before anyone uses it |
 
 ---
 
-## 4. How it works: one flow from raw files to a decision
+## How it works: one flow from a raw file to a decision
 
-1. **Land** the loan tape and the disclosure documents as raw files.
-2. **Clean** them; rows that fail a check are set aside with the reason, not lost.
-3. **Read** each disclosure with AI and keep only filings that match their brand.
-4. **Score** every loan using only what was known at approval.
-5. **Govern** who sees which region and which borrower details.
-6. **Serve** the riskiest pending loans to credit officers, who decide.
-7. **Ask** questions in plain language, or use the credit desk app.
+<div class="flow">
+<div class="step"><div class="n">1 · Land</div><div class="t">Raw files</div><div class="d">Loan tape and FDD filings arrive in a governed volume</div><div class="p">Unity Catalog volume</div></div>
+<div class="step"><div class="n">2 · Check</div><div class="t">Clean and reconcile</div><div class="d">Bad rows set aside with the reason; totals matched to the source</div><div class="p">Lakeflow pipeline</div></div>
+<div class="step ai"><div class="n">3 · Read</div><div class="t">Read each FDD</div><div class="d">Parse the PDF; two models read it; accept only when they agree</div><div class="p">ai_parse_document · ai_extract</div></div>
+<div class="step ai"><div class="n">4 · Score</div><div class="t">Score each loan</div><div class="d">Default probability with three reasons, from what was known at approval</div><div class="p">MLflow · Unity Catalog</div></div>
+<div class="step"><div class="n">5 · Govern</div><div class="t">Control access</div><div class="d">Regions filtered, borrower location masked, lineage kept</div><div class="p">Unity Catalog</div></div>
+<div class="step"><div class="n">6 · Decide</div><div class="t">Officers decide</div><div class="d">Riskiest pending loans first; decisions and history are kept</div><div class="p">Lakebase · Databricks App</div></div>
+<div class="step"><div class="n">7 · Ask</div><div class="t">Ask in plain words</div><div class="d">Questions answered with the query shown</div><div class="p">Genie Agent</div></div>
+</div>
 
-One scheduled job runs all of it. Only the loans that need a person reach a person.
-
----
-
-## 5. What you are about to see
-
-Three stops, following one pending loan from raw file to decision:
-
-1. **Portfolio:** where the book loses money, and whether the model separates risk.
-2. **Underwriting queue:** the loan, its three reasons, what the brand's disclosure says, and the decision being recorded.
-3. **Ask Genie:** a question the risk committee would ask, answered with the query shown.
-
-Watch for: the reasons on the loan, the quoted line from the disclosure, and the decision surviving the next data refresh.
+<p class="lead">One job runs all of it. When a new FDD lands, only that filing is parsed and read; everything downstream refreshes. Only the loans that need a person reach a person.</p>
 
 ---
 
-## 6. What each leader gets
+## What you are about to see
 
-| Chief Risk Officer | Head of Credit |
-|---|---|
-| **Lower franchise charge-offs:** the flagged decile charged off at 26.4% vs 12.5% | **Faster brand diligence:** disclosure facts ready when the application arrives |
-| **Defensible decisions:** reasons and history on every scored loan | **A ranked queue:** 214 High-risk pending loans first, 2,247 Low-risk loans not slowing the team |
-| **Controlled access:** regional officers see their region; borrower location masked for those who do not need it | **Evidence on the screen:** each brand fact shows the row it came from |
-| **A model the committee can question:** tested on later years, compared with a simple baseline | **Officers stay in charge:** the model ranks and explains; a person decides |
+<div class="cols">
+<div class="col"><div class="card"><h3>1 · Portfolio</h3><p>Where the book loses money, whether the model separates risk, and whether today's data passed its checks.</p></div></div>
+<div class="col"><div class="card"><h3>2 · Underwriting queue</h3><p>One pending loan: its three reasons, what the brand's disclosure says, and the decision being recorded.</p></div></div>
+<div class="col"><div class="card"><h3>3 · Franchise registry</h3><p>A filed PDF becoming a checked fact, and what happens to a filing that fails a check.</p></div></div>
+<div class="col"><div class="card"><h3>4 · Ask Genie</h3><p>A question the risk committee would ask, answered with the query shown.</p></div></div>
+</div>
+
+<p class="lead"><strong>Watch for three things:</strong> the reasons on the loan, the quoted line from the brand's disclosure, and the decision surviving the next data refresh.</p>
 
 ---
 
-## 7. The value case, with every assumption shown
+## What each leader gets
+
+<div class="cols">
+<div class="col"><div class="card">
+<h3>Chief Risk Officer</h3>
+<ul>
+<li><strong>Lower franchise charge-offs:</strong> the flagged tenth of loans charged off at 28.5% against 12.5%.</li>
+<li><strong>Defensible decisions:</strong> reasons and history on every scored loan.</li>
+<li><strong>Controlled access:</strong> regional officers see their region; borrower location is masked for those who do not need it.</li>
+<li><strong>A model the committee can question:</strong> tested on later years, against a simple baseline, with its limits written down.</li>
+</ul>
+</div></div>
+<div class="col"><div class="card">
+<h3>Head of Credit</h3>
+<ul>
+<li><strong>Brand diligence in minutes:</strong> disclosure facts are ready when the application arrives.</li>
+<li><strong>A ranked queue:</strong> 241 High-risk pending loans first; 2,146 Low-risk loans do not slow the team.</li>
+<li><strong>Evidence on the screen:</strong> each brand fact shows the row it came from.</li>
+<li><strong>Officers stay in charge:</strong> the model ranks and explains; a person decides and the decision is kept.</li>
+</ul>
+</div></div>
+</div>
+
+---
+
+## The value case, with every assumption shown
 
 | Value driver | From the test | Assumption (replace with Lendy's) | Illustrative annual value |
 |---|---|---|---|
-| Avoided charge-offs | The flagged 10% of loans held 15.7% of charged-off dollars | $20M a year in franchise charge-offs; half of flagged loans declined or restructured | about **$1.6M**, before income given up on flagged loans that would have repaid |
-| Analyst time | 26 filings read and checked in one run | 400 brand reviews a year; 3 hours down to 15 minutes each | about **1,100 hours** |
+| Avoided charge-offs | The flagged 10% of loans held 17.1% of charged-off dollars | $20M a year in franchise charge-offs; half of flagged loans declined or restructured | about **$1.7M**, before income given up on flagged loans that would have repaid |
+| Analyst time | 56 filings read and checked in one run | 400 brand reviews a year; 3 hours down to 15 minutes each | about **1,100 hours** |
 | Time to decision | Brand facts available on arrival | 10 business days down to 5 | Fewer deals lost to faster lenders |
 | Exam readiness | Reasons and history stored for every decision | From a minority of declines documented today | All scored decisions |
 
-Measured numbers come from public data. The dollar and hour figures are illustrative until the pilot measures them on Lendy's book.
+<p class="note">Measured numbers come from public data. Dollar and hour figures are illustrative until the pilot measures them on Lendy's book. The model's lift over brand history alone is modest on public data (17.1% vs 15.4%): public files carry few borrower fields, and the pilot adds Lendy's.</p>
 
 ---
 
-## 8. Why you can trust it
+## Why you can trust it
 
-- **Tested the way it will be used:** trained on loans approved 2010-2016, tested on 2017-2019, using only what was known at approval.
-- **Compared with a simple baseline:** AUC 0.686 vs 0.606 for brand history alone.
-- **We threw away a better-looking result.** A first version scored 0.96 because one field in the public file is revised after approval. We removed it and report the honest number.
-- **AI reads, people decide.** The AI extracts facts and quotes its source; it does not approve or decline.
-- **Bad inputs are caught:** 10 loan rows quarantined with a reason; 2 mislabelled filings held back.
-- **Not yet done:** a human field-by-field check of the extraction on Lendy's brands, and fair-lending testing. Both are in the pilot.
+<div class="cols">
+<div class="col">
+<ul>
+<li><strong>Complete before used:</strong> 2 of 2 loan files reconciled to the source's own row and dollar totals; 10 bad rows set aside with a reason.</li>
+<li><strong>Tested the way it will be used:</strong> trained on loans approved 2010-2016, tested on 2017-2019, using only what was known at approval. AUC 0.6922 against 0.6245 for brand history alone.</li>
+<li><strong>We withdrew a better-looking result.</strong> A first version scored 0.96 because one field in the public file is revised after approval. We removed it and report the honest number.</li>
+</ul>
+</div>
+<div class="col">
+<ul>
+<li><strong>AI reads, people decide.</strong> The AI extracts facts with a confidence score and quotes its source. It never approves or declines.</li>
+<li><strong>Two readers must agree.</strong> Two different AI models read each filing's outlet table. 37 agreed outright; 15 differed and were settled by arithmetic; 2 go to a person; 2 were filed under the wrong brand and held back.</li>
+<li><strong>Independent judges:</strong> counts_match_source 49/54 · nothing_invented 42/54 · right_row_used 49/54 (a different model family, not tuned to pass).</li>
+<li><strong>Not yet done:</strong> a human field-by-field check on Lendy's brands and fair-lending testing. Both are in the pilot.</li>
+</ul>
+</div>
+</div>
 
 ---
 
-## 9. The platform on one page (for the architect)
+## The platform on one page (for the architect)
 
-| Need | How | 
+<p class="dense"></p>
+
+| Need | How |
 |---|---|
-| Ingest | Lakeflow Spark Declarative Pipelines, Auto Loader from a Unity Catalog volume, expectations and a quarantine table |
-| Document AI | `ai_query` with a JSON schema inside the pipeline; model name and prompt version stored per row |
-| Model | LightGBM, MLflow tracking, registered in Unity Catalog, batch scored, SHAP reasons per loan |
-| Governance | Unity Catalog row filter and column masks driven by an entitlements table; lineage; tags |
-| Operations | Lakebase Postgres queue; upsert keeps human-owned columns; history table |
-| Access | Genie Agent and a Databricks App, both running queries as the signed-in user |
-| Run and deploy | One bundle, one job, serverless compute |
-
-Integration: the loan origination system supplies a file or table of applications and receives the score, band and reasons back; no change to the system of record in the pilot.
+| Ingest | Lakeflow Spark Declarative Pipelines; Auto Loader from a Unity Catalog volume; expectations, quarantine table, reconciliation to control totals |
+| Document AI | `ai_parse_document` on filed PDFs (28 filings, 3,640 pages, 1,887 tables); `ai_extract` with confidence and citations; an independent second reader from another model family; auto-accept only when both agree |
+| Model | LightGBM, MLflow tracking, registered in Unity Catalog, batch scored, SHAP reasons per loan; MLflow LLM judges on the extraction |
+| Governance | Unity Catalog row filter and column masks driven by an entitlements table; lineage; tags; the app's own identity sees zero loans |
+| Operations | Lakebase Postgres queue; upsert keeps human-owned columns; history; decisions copied back to Delta |
+| Access | Genie Agent (11 of 11 benchmark questions matched trusted SQL) and a Databricks App, both as the signed-in user |
+| Run | One bundle, one job, serverless; a file-arrival trigger is configured on the landing folder |
+| Integrate | The loan origination system supplies applications as a file or table and receives score, band and reasons back; no change to the system of record in the pilot |
 
 ---
 
-## 10. A bounded pilot
+## A bounded pilot
 
 | Weeks | What happens | What we need from Lendy |
 |---|---|---|
 | 1 | Agree success criteria; load 3 years of franchise loans and current disclosures | A loan extract, a named credit lead, a data owner |
-| 2-3 | Retrain on Lendy's book; credit officers verify extracted facts for the top 25 brands | 2 hours a week from two officers |
-| 4-5 | Run alongside today's process on live applications; review every disagreement weekly | Weekly 30-minute review |
-| 6 | Readout to the risk committee: measured results against the criteria | Decision on next step |
+| 2-3 | Retrain on Lendy's book; officers verify extracted facts for the top 25 brands | 2 hours a week from two officers |
+| 4-5 | Run alongside today's process on live applications; review every disagreement weekly | A weekly 30-minute review |
+| 6 | Readout to the risk committee: measured results against the criteria | A decision on the next step |
 
-**Proposed success criteria:** (1) flagged decile charge-off rate at least 1.5x the book average on Lendy's history; (2) extracted facts at least 95% correct on the officers' sample; (3) brand review time under 30 minutes; (4) reasons recorded on 100% of pilot decisions.
+**Proposed success criteria:** (1) the flagged tenth of loans charges off at 1.5x the book average or more on Lendy's history; (2) extracted facts at least 95% correct on the officers' sample; (3) brand review under 30 minutes; (4) reasons recorded on 100% of pilot decisions.
 
 ---
 
-## 11. Next step
+## Next step
 
-- **Chief Risk Officer:** a measured answer, on your own book, to "which franchise loans should we not have funded, and could we have known?"
-- **Head of Credit:** your officers' time on the loans that need judgement, with the brand facts already on the page.
+<div class="cols">
+<div class="col"><div class="card"><h3>Chief Risk Officer</h3><p>A measured answer, on your own book, to "which franchise loans should we not have funded, and could we have known?"</p></div></div>
+<div class="col"><div class="card"><h3>Head of Credit</h3><p>Your officers' time on the loans that need judgement, with the brand's own disclosure already on the page.</p></div></div>
+</div>
 
-**Can we agree the pilot owner and the data extract this week, and hold the week-one criteria session next Tuesday?**
+<div class="ask"><strong>Can we agree the pilot owner and the data extract this week, and hold the week-one criteria session next Tuesday?</strong></div>

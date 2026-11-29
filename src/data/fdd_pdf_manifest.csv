@@ -1,0 +1,28 @@
+file_name,expected_brand,sba_name_regex,doc_name_regex,source_archive
+Subway_2025.pdf,Subway,^SUBWAY,SUBWAY|DOCTOR.?S ASSOC,Minnesota CARDS registry
+Anytime_Fitness_2025.pdf,Anytime Fitness,ANYTIME FITNESS,ANYTIME FITNESS,Minnesota CARDS registry
+Jimmy_John_2025.pdf,Jimmy John's,JIMMY JOHN,JIMMY JOHN,Minnesota CARDS registry
+The_UPS_Store_2025.pdf,The UPS Store,UPS STORE,UPS STORE,Minnesota CARDS registry
+Orangetheory_2025.pdf,Orangetheory Fitness,ORANGE ?THEORY,ORANGE ?THEORY|OTF FRANCHISOR,Minnesota CARDS registry
+Massage_Envy_2023.pdf,Massage Envy,MASSAGE ENVY,MASSAGE ENVY|ME SPE,Minnesota CARDS registry
+Servpro_2025.pdf,Servpro,SERVPRO,SERVPRO,Minnesota CARDS registry
+Dickey_2025.pdf,Dickey's Barbecue Pit,DICKEY,DICKEY,Minnesota CARDS registry
+Menchie_2025.pdf,Menchie's,MENCHIE,MENCHIE,Minnesota CARDS registry
+Edible_Arrangements_2025.pdf,Edible Arrangements,EDIBLE ARRANGEMENT,EDIBLE,Minnesota CARDS registry
+Marco_s_Pizza_2025.pdf,Marco's Pizza,MARCO.?S PIZZA,MARCO,Minnesota CARDS registry
+Smoothie_King_2023.pdf,Smoothie King,SMOOTHIE KING,SMOOTHIE KING,Minnesota CARDS registry
+Scooter_s_Coffee_2025.pdf,Scooter's Coffee,SCOOTER.?S COFFEE,SCOOTER,Minnesota CARDS registry
+Tropical_Smoothie_2025.pdf,Tropical Smoothie Cafe,TROPICAL SMOOTHIE,TROPICAL SMOOTHIE|TSC FRANCHISOR,Minnesota CARDS registry
+Jersey_Mike_2022.pdf,Jersey Mike's,JERSEY MIKE,JERSEY MIKE|A SUB ABOVE,Minnesota CARDS registry
+HOTWORX_2025.pdf,HOTWORX,HOTWORX,HOTWORX,Minnesota CARDS registry
+Crumbl_2025.pdf,Crumbl,CRUMBL,CRUMBL,Minnesota CARDS registry
+Grounds_Guys_2025.pdf,The Grounds Guys,GROUNDS GUYS,GROUNDS GUYS,Minnesota CARDS registry
+Mr_Appliance_2025.pdf,Mr. Appliance,MR\.? ?APPLIANCE,MR\.? ?APPLIANCE,Minnesota CARDS registry
+Glass_Doctor_2025.pdf,Glass Doctor,GLASS DOCTOR,GLASS DOCTOR,Minnesota CARDS registry
+Window_Genie_2025.pdf,Window Genie,WINDOW GENIE,WINDOW GENIE,Minnesota CARDS registry
+Rainbow_2025.pdf,Rainbow Restoration,RAINBOW (RESTORATION|INTERNATIONAL|INTL),RAINBOW,Minnesota CARDS registry
+Five_Star_Painting_2025.pdf,Five Star Painting,FIVE STAR PAINTING,FIVE STAR PAINTING,Minnesota CARDS registry
+9Round_2025.pdf,9Round,9 ?ROUND,9 ?ROUND,Minnesota CARDS registry
+Kiddie_Academy_2025.pdf,Kiddie Academy,KIDDIE ACADEMY,KIDDIE ACADEMY,Minnesota CARDS registry
+Great_Clips_2025.pdf,Great Clips,GREAT CLIPS,GREAT CLIPS,Minnesota CARDS registry
+Planet_Fitness_2025.pdf,Planet Fitness,PLANET FITNESS,PLANET FITNESS,Minnesota CARDS registry

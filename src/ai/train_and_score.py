@@ -3,8 +3,7 @@
 # MAGIC dbutils.library.restartPython()
 
 # COMMAND ----------
-# Train on what was known at approval, compare with the EVAL_PROTOCOL.md baseline, register in
-# Unity Catalog, score every loan, store the top reasons.
+# Train on features known at approval, compare with the EVAL_PROTOCOL.md baseline, register, score, store reasons.
 import json
 from datetime import datetime, timezone
 
@@ -101,7 +100,7 @@ with mlflow.start_run(run_name="lgbm_no_term") as run:
 model_version = str(info.registered_model_version)
 
 # COMMAND ----------
-# Score every loan (pending ones too) and keep the three largest risk-increasing contributions.
+# Score every loan and keep the three largest risk-increasing contributions.
 Xall = featurize(raw)
 pd_all = model.predict_proba(Xall)[:, 1]
 contrib = model.booster_.predict(Xall, pred_contrib=True)[:, :-1]
@@ -123,7 +122,7 @@ def describe(feature, row):
         return f"Interest rate {v:.2f}%"
     if feature == "prior_brand_loans":
         return f"Brand lending history: {v:.0f} earlier loans"
-    return f"{LABELS[feature]}: {v}"
+    return f"{LABELS[feature]}: {v:.0f}" if isinstance(v, float) else f"{LABELS[feature]}: {v}"
 
 
 reasons = []

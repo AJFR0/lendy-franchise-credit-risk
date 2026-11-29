@@ -1,18 +1,46 @@
 [
-  {"q": "What is the overall charge-off rate for resolved franchise loans?",
-   "sql": "SELECT ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL"},
-  {"q": "Which 10 brands with at least 30 resolved loans have the highest charge-off rate?",
-   "sql": "SELECT brand_name, resolved_loans, charged_off_loans, chargeoff_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE resolved_loans >= 30 ORDER BY chargeoff_rate DESC, brand_name LIMIT 10"},
-  {"q": "How many pending loans are in each risk band and what is the total approved amount per band?",
-   "sql": "SELECT risk_band, COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' GROUP BY risk_band ORDER BY risk_band"},
-  {"q": "What is the charge-off rate by region for resolved loans?",
-   "sql": "SELECT region, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL GROUP BY region ORDER BY region"},
-  {"q": "Which brands have a High FDD risk tier, and what are the reasons?",
-   "sql": "SELECT brand_name, fdd_risk_reasons FROM lendy_catalog.main.gold_franchise_risk_profile WHERE fdd_risk_tier = 'High' ORDER BY brand_name"},
-  {"q": "What is the total charged-off amount by approval fiscal year?",
-   "sql": "SELECT approval_fy, SUM(charged_off_amount) AS charged_off_amount FROM lendy_catalog.main.gold_portfolio_summary GROUP BY approval_fy ORDER BY approval_fy"},
-  {"q": "How many pending loans are for brands with a High FDD risk tier, and what is their total approved amount?",
-   "sql": "SELECT COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' AND fdd_risk_tier = 'High'"},
-  {"q": "In the test split, what is the charge-off rate for each risk band?",
-   "sql": "SELECT risk_band, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE data_split = 'test' GROUP BY risk_band ORDER BY risk_band"}
+ {
+  "q": "What is the overall charge-off rate for resolved franchise loans?",
+  "sql": "SELECT ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL"
+ },
+ {
+  "q": "Which 10 brands with at least 30 resolved loans have the highest charge-off rate?",
+  "sql": "SELECT brand_name, resolved_loans, charged_off_loans, chargeoff_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE resolved_loans >= 30 ORDER BY chargeoff_rate DESC, brand_name LIMIT 10"
+ },
+ {
+  "q": "How many pending loans are in each risk band and what is the total approved amount per band?",
+  "sql": "SELECT risk_band, COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' GROUP BY risk_band ORDER BY risk_band"
+ },
+ {
+  "q": "What is the charge-off rate by region for resolved loans?",
+  "sql": "SELECT region, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL GROUP BY region ORDER BY region"
+ },
+ {
+  "q": "Which brands have a High FDD risk tier, and what are the reasons?",
+  "sql": "SELECT brand_name, fdd_risk_reasons FROM lendy_catalog.main.gold_franchise_risk_profile WHERE fdd_risk_tier = 'High' ORDER BY brand_name"
+ },
+ {
+  "q": "What is the total charged-off amount by approval fiscal year?",
+  "sql": "SELECT approval_fy, SUM(charged_off_amount) AS charged_off_amount FROM lendy_catalog.main.gold_portfolio_summary GROUP BY approval_fy ORDER BY approval_fy"
+ },
+ {
+  "q": "How many pending loans are for brands with a High FDD risk tier, and what is their total approved amount?",
+  "sql": "SELECT COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' AND fdd_risk_tier = 'High'"
+ },
+ {
+  "q": "In the test split, what is the charge-off rate for each risk band?",
+  "sql": "SELECT risk_band, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE data_split = 'test' GROUP BY risk_band ORDER BY risk_band"
+ },
+ {
+  "q": "How many pending High-risk loans have a decision recorded, by decision?",
+  "sql": "SELECT decision, COUNT(*) AS loans FROM lendy_catalog.main.gold_underwriting_decisions WHERE risk_band = 'High' AND decision <> 'PENDING_REVIEW' GROUP BY decision ORDER BY decision"
+ },
+ {
+  "q": "Did every loan file reconcile with its control totals?",
+  "sql": "SELECT COUNT(*) AS loan_files, COUNT_IF(status = 'RECONCILED') AS reconciled_files, COUNT_IF(status = 'BREAK') AS break_files FROM lendy_catalog.main.gold_load_reconciliation"
+ },
+ {
+  "q": "Which 5 brands lost the largest share of franchised outlets in their latest disclosure document?",
+  "sql": "SELECT brand_name, outlet_exit_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE has_fdd ORDER BY outlet_exit_rate DESC, brand_name LIMIT 5"
+ }
 ]

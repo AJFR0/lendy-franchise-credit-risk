@@ -43,6 +43,11 @@ resources:
             branch: ${var.postgres_branch}
             database: ${var.postgres_database}
             permission: CAN_CONNECT_AND_CREATE
+        - name: landing-volume
+          uc_securable:
+            securable_full_name: lendy_catalog.main.landing
+            securable_type: VOLUME
+            permission: WRITE_VOLUME
 
 targets:
   default:

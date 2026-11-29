@@ -5,6 +5,14 @@ import type { SQLTypeMarker, SQLStringMarker, SQLNumberMarker, SQLBooleanMarker,
 
 declare module "@databricks/appkit-ui/react" {
   interface QueryRegistry {
+    app_identity_check: {
+        name: "app_identity_check";
+        parameters: Record<string, never>;
+        result: Array<{
+          /** @sqlType BIGINT */
+          loans_visible_to_app_identity: number;
+        }>;
+      };
     band_performance: {
         name: "band_performance";
         parameters: Record<string, never>;
@@ -29,16 +37,44 @@ declare module "@databricks/appkit-ui/react" {
           chargeoff_rate_pct: number;
         }>;
       };
-    flagged_filings: {
-        name: "flagged_filings";
+    data_health: {
+        name: "data_health";
         parameters: Record<string, never>;
         result: Array<{
+          /** @sqlType BIGINT */
+          loan_files: number;
+          /** @sqlType BIGINT */
+          loan_files_reconciled: number;
+          /** @sqlType BIGINT */
+          clean_loans: number;
+          /** @sqlType BIGINT */
+          quarantined_loans: number;
+          /** @sqlType BIGINT */
+          fdd_filings_landed: number;
+          /** @sqlType BIGINT */
+          fdd_pdfs_parsed: number;
+          /** @sqlType BIGINT */
+          pdf_pages_parsed: number;
+          /** @sqlType BIGINT */
+          pdf_tables_found: number;
+          /** @sqlType BIGINT */
+          fdd_catalogued: number;
+          /** @sqlType BIGINT */
+          fdd_auto_accepted: number;
+          /** @sqlType BIGINT */
+          fdd_accepted_after_recheck: number;
+          /** @sqlType BIGINT */
+          fdd_needs_review: number;
+          /** @sqlType BIGINT */
+          fdd_held_back: number;
+          /** @sqlType BIGINT */
+          brands_with_accepted_fdd: number;
+          /** @sqlType TIMESTAMP */
+          refreshed_at: string;
+          /** @sqlType TIMESTAMP */
+          scored_at: string;
           /** @sqlType STRING */
-          catalogued_as: string;
-          /** @sqlType STRING */
-          document_says: string;
-          /** @sqlType STRING */
-          file_name: string;
+          model_version: string;
         }>;
       };
     model_metrics: {
@@ -92,15 +128,33 @@ declare module "@databricks/appkit-ui/react" {
           /** @sqlType STRING */
           brand_name: string;
           /** @sqlType STRING */
-          fdd_risk_tier: string;
+          file_name: string;
           /** @sqlType STRING */
-          fdd_risk_reasons: string;
+          source_format: string;
+          /** @sqlType STRING */
+          source_archive: string;
+          /** @sqlType STRING */
+          franchisor_name: string;
           /** @sqlType INT */
-          fdd_outlet_year: number;
+          issuance_year: number;
+          /** @sqlType INT */
+          item20_year: number;
           /** @sqlType INT */
           outlets_start: number;
           /** @sqlType INT */
+          outlets_opened: number;
+          /** @sqlType INT */
+          terminations: number;
+          /** @sqlType INT */
+          non_renewals: number;
+          /** @sqlType INT */
+          reacquired: number;
+          /** @sqlType INT */
+          ceased_other: number;
+          /** @sqlType INT */
           outlets_end: number;
+          /** @sqlType INT */
+          transfers: number;
           /** @sqlType DOUBLE */
           outlet_exit_rate_pct: number;
           /** @sqlType DOUBLE */
@@ -113,6 +167,8 @@ declare module "@databricks/appkit-ui/react" {
           initial_franchise_fee: number;
           /** @sqlType DOUBLE */
           royalty_pct: number;
+          /** @sqlType STRING */
+          royalty_note: string;
           /** @sqlType BOOLEAN */
           has_financial_performance_rep: boolean;
           /** @sqlType DOUBLE */
@@ -121,18 +177,30 @@ declare module "@databricks/appkit-ui/react" {
           litigation_case_count: number;
           /** @sqlType STRING */
           item20_evidence: string;
-          /** @sqlType BIGINT */
-          loans: number;
+          /** @sqlType STRING */
+          review_status: string;
+          /** @sqlType STRING */
+          review_reasons: string;
+          /** @sqlType DOUBLE */
+          min_outlet_confidence: number;
+          /** @sqlType BOOLEAN */
+          used_recheck: boolean;
+          /** @sqlType STRING */
+          extract_function: string;
+          /** @sqlType BOOLEAN */
+          is_current: boolean;
+          /** @sqlType STRING */
+          fdd_risk_tier: string;
+          /** @sqlType STRING */
+          fdd_risk_reasons: string;
           /** @sqlType BIGINT */
           resolved_loans: number;
+          /** @sqlType BIGINT */
+          charged_off_loans: number;
           /** @sqlType DOUBLE */
           chargeoff_rate_pct: number;
           /** @sqlType BIGINT */
           pending_loans: number;
-          /** @sqlType STRING */
-          extract_model: string;
-          /** @sqlType STRING */
-          prompt_version: string;
         }>;
       };
     top_brands: {

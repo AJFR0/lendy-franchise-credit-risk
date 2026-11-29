@@ -10,7 +10,7 @@ Two intelligent steps: GenAI reads Franchise Disclosure Documents (FDDs) into a 
 - The evaluator reads text only: at most 30 files, 9,000 characters per file, 90,000 in total. Every stage needs committed text evidence generated from the live workspace. Keep README and each evidence file under 9,000 characters, most important content first.
 - Public or synthetic data only. No customer data, customer names or people's names anywhere. Borrower business names from public loan data are dropped or hashed.
 - No tokens, passwords or connection strings printed, logged or committed.
-- Narrative, decisions and numbers belong to the author. Drafted narrative is marked [YOUR WORDS] until rewritten. Decisions go in DECISIONS.md, the work log in BUILD_LOG.md.
+- Narrative, decisions and numbers belong to the author, who rewrites drafted narrative in their own words. Decisions go in DECISIONS.md, the work log in BUILD_LOG.md.
 - Evaluation rules are written in EVAL_PROTOCOL.md before results exist; later changes are dated notes.
 
 ## Engineering conventions
@@ -19,7 +19,7 @@ Two intelligent steps: GenAI reads Franchise Disclosure Documents (FDDs) into a 
 - Deploy with a Declarative Automation Bundle (`databricks.yml`, `resources/*.yml`), one target, serverless compute.
 - Pipelines in SQL (Lakeflow Spark Declarative Pipelines) unless Python is clearly better.
 - Reruns are idempotent. Notebook tasks end with `dbutils.notebook.exit(json.dumps(summary))`.
-- Every number in README or deck comes from `evidence/HEADLINES.md`.
+- Every number in README or deck comes from `evidence/HEADLINES.md`: `tools/build_docs.py` renders README.md, the deck, the run sheet and the form answers from `evidence/headlines.json`. Edit the templates, not the rendered files.
 
 ## Definition of done per task
 Code committed, deployed, run in the workspace, verified with a query or API call, and a line added to BUILD_LOG.md.
