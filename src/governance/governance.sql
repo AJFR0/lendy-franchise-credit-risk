@@ -45,3 +45,14 @@ ALTER TABLE lendy_catalog.main.gold_loan_scores ALTER COLUMN data_split COMMENT 
 ALTER TABLE lendy_catalog.main.gold_loan_scores ALTER COLUMN borrower_zip SET TAGS ('sensitivity' = 'PII.Geo');
 ALTER TABLE lendy_catalog.main.gold_loan_scores ALTER COLUMN borrower_city SET TAGS ('sensitivity' = 'PII.Geo');
 ALTER TABLE lendy_catalog.main.gold_loan_scores SET TAGS ('domain' = 'credit_risk', 'data_source' = 'public_sba_7a');
+
+-- The app's service principal only needs to describe the queries at build time and reach the catalog.
+-- It has no row in entitlements, so the row filter returns it zero loans: data is only visible as the signed-in user.
+GRANT USE CATALOG ON CATALOG lendy_catalog TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT USE SCHEMA ON SCHEMA lendy_catalog.main TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.gold_loan_scores TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.gold_model_metrics TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.gold_franchise_risk_profile TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT SELECT ON TABLE lendy_catalog.main.silver_franchise_registry TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_region_filter TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_mask_borrower TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
