@@ -1,22 +1,21 @@
 # Use case: fewer franchise-loan defaults at Lendy
 
-Status: draft for author review. Sections marked [YOUR WORDS] are to be rewritten by the author. [ASSUMPTION] = illustrative figure to be replaced with the customer's own. [CHECK] = to be verified before it goes in the deck.
+Lendy is a fictional franchise lender. [ASSUMPTION] marks an illustrative figure to be replaced with the customer's own; measured figures come from `evidence/HEADLINES.md`.
 
 ## 1. One-line outcome
-[YOUR WORDS] Lendy's credit team sees, for every franchise loan application, a default probability with its reasons and the brand's disclosed health, so the riskiest applications are declined, repriced or restructured before funding, cutting franchise charge-offs by a target of 15-20% [ASSUMPTION] and FDD review time from hours to minutes.
+Lendy's credit team sees, for every franchise loan application, a default probability with its reasons and the brand's disclosed health, so the riskiest applications are declined, repriced or restructured before funding, cutting franchise charge-offs by a target of 15-20% [ASSUMPTION] and FDD review time from hours to minutes.
 
 ## 2. The problem, in the customer's words
-[YOUR WORDS]
 - "Our franchise book charges off more than the rest of the small-business portfolio and we find out which brands are in trouble after the loans go bad."
 - "Each brand publishes a 200+ page Franchise Disclosure Document every year. Nobody has time to read them, so store closures, litigation and franchisee turnover never reach the credit memo."
 - "When we decline, we need the reasons in writing. Today they live in an analyst's head."
-- Quantified pain: figure to be taken from the build's own run on public SBA 7(a) data (franchise charge-off rate and dollars), recorded in `evidence/HEADLINES.md`.
+- Quantified pain: on public SBA 7(a) data, 9.9% of resolved franchise loans were charged off, and single brands run above 60% (`evidence/03_business_results.md`).
 
 ## 3. Why now
-- Franchise lending rules tightened: SBA reinstated franchise eligibility review / the Franchise Directory in its 2025 SOP update, putting brand-level diligence back on the lender [CHECK].
-- Small-business credit losses have risen with higher rates since 2023; 7(a) charge-offs are up and lenders are being asked to explain underwriting quality [CHECK].
-- Adverse-action rules (ECOA / Regulation B) require specific reasons for a decline, and model risk guidance expects documented, explainable models [CHECK].
-- Peers and fintech lenders already use automated document extraction and scoring to decide in days, not weeks [CHECK].
+- **The rules moved back onto the lender.** SBA's SOP 50 10 8 (effective June 1, 2025; 8.1 from October 1, 2026) reinstated the Franchise Directory and stricter underwriting. Lenders must check each brand, address directory notes and keep the franchise documents on file before disbursement.
+- **Early defaults rose.** SBA's FY2024 risk analysis reported the 7(a) early-default rate rising from about 0.2% (June 2022) to 1.01% (June 2024), and the 12-month default rate from 1.32% to 2.76%. Credit committees are being asked what changed in underwriting.
+- **Declines must be explained.** Adverse-action rules (ECOA / Regulation B) require specific reasons, and supervisors expect models used in credit decisions to be documented and explainable.
+- **Peers are faster.** Lenders that read documents and score automatically decide in days; a manual FDD review per deal does not scale.
 
 ## 4. Personas
 | | Chief Risk Officer (executive sponsor) | Head of Credit (domain owner) |
