@@ -18,3 +18,8 @@ Written 2026-11-29, before any model or extraction results were produced. Later 
 
 ## Reporting
 Headline numbers are written to `evidence/HEADLINES.md` with what each is a share of, when measured, and whether measured or illustrative. Results on public SBA data are described as "in our test on public data", not as Lendy's results.
+
+## Dated notes
+- **2026-11-29 (before training):** after profiling volumes by approval year, the split is fixed as train = loans approved FY2010-FY2016, test = FY2017-FY2019, both restricted to resolved loans (paid in full or charged off). FY2020+ is not used for testing because most loans there have no outcome yet. Known limit: in the test years 66-81% of loans are resolved, so loans still open are missing from the measure.
+- **2026-11-29 (before training):** risk bands are cut on the training-score distribution: High = top 10%, Medium = next 20%, Low = rest.
+- **2026-11-29 (after run 1, model version 1):** run 1 reported test AUC 0.961 and 62.6% of charged-off dollars in the top decile (baseline 13.7%). That result is **withdrawn, not reported as a finding**. Cause: `TermInMonths` in the public file is the term as later revised, not the term at approval. Loans whose term is not a multiple of 12 months charge off at 28.8% versus 1.3% for the rest (training years), so the field encodes the outcome and breaks the timing rule above. Change: `term_months` removed from the features; nothing else changed (same split, same baseline, same measures). Run 2 results replace run 1 everywhere. Loan amount and interest rate are kept; the file may also carry revised amounts, which is stated as a limit.

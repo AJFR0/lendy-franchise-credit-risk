@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    lendy_cycle:
+      name: lendy-franchise-credit-cycle
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tasks:
+        - task_key: refresh_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.lendy_pipeline.id}
+        - task_key: train_and_score
+          depends_on:
+            - task_key: refresh_pipeline
+          notebook_task:
+            notebook_path: ../src/ai/train_and_score.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+        - task_key: apply_governance
+          depends_on:
+            - task_key: train_and_score
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../src/governance/governance.sql
