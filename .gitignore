@@ -1,0 +1,12 @@
+.databricks/
+.env
+*.pem
+.venv/
+__pycache__/
+node_modules/
+submission/
+data_local/
+*.pdf
+!deck/*.pdf
+.DS_Store
+notes_local/

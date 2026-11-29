@@ -1,0 +1,20 @@
+bundle:
+  name: lendy-franchise-credit-risk
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: lendy_catalog
+  schema:
+    default: main
+  warehouse_id:
+    default: efe967d0aa70bc81
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: lendy
