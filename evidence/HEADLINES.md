@@ -1,6 +1,6 @@
 # Headline figures
 
-Generated 2026-11-29 21:17 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 22:10 UTC by tools/generate_evidence.py from the live workspace.
 
 The only numbers used in the README and deck, each with what it is a share of and whether it is measured. Evidence = file number in evidence/. All measured figures are from public data, not Lendy's own book.
 

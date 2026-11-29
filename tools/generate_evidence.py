@@ -503,7 +503,7 @@ User API scopes: {', '.join(a.get('user_api_scopes', []))}. Queries on governed 
 | Screen | For | What they do | Data |
 |---|---|---|---|
 | Portfolio | Chief Risk Officer | See where the book loses money, what is pending, whether the model separates risk, and whether today's data passed its checks | `gold_loan_scores`, `gold_franchise_risk_profile`, `gold_model_metrics`, `gold_data_health` via the SQL warehouse, as the user |
-| Underwriting queue | Credit officers | Open the riskiest pending loan, read the three reasons and the brand's disclosure facts, record approve / restructure / decline with a note | Lakebase `underwriting.queue` and `queue_history` (`/api/queue...`) |
+| Underwriting queue | Credit officers | Filter by risk band, brand disclosure tier, status or brand; open a loan, read the three reasons and the brand's disclosure facts; record approve / restructure / decline with a note, or reopen it | Lakebase `underwriting.queue` and `queue_history` (`/api/queue...`) |
 | Franchise registry | Head of Credit, analysts | See every filing's path from landed to checked fact, open the evidence, resolve filings that need a person, upload a new FDD | `silver_franchise_registry`, `gold_franchise_risk_profile`; upload writes to the landing volume (`/api/fdd/upload`) |
 | Ask Genie | Both | Ask in plain language; the SQL is shown under each answer | Genie Agent, as the user |
 
@@ -516,8 +516,11 @@ Finding stated in each page lead; every number has its unit, period and source; 
 ```
 `[APP]` log lines containing "error" since the current deployment started: {errors}.
 
+## Checked by hand on the deployed app (2026-11-29, signed in as a workspace user)
+All four screens load live data. Queue: the disclosure filter and brand search return the matching loans with count and amount; a decision was saved and reopened on a test loan through the app's service principal, with the user's email in the history. Registry: facts and checks per filing. Genie: a benchmark question answered with its SQL shown.
+
 ## Limits
-Route-by-route HTTP checks against the deployed app with a user session are not automated here. The screens were exercised against the same code running locally with the same workspace resources; the decision write path is exercised at the database level in 07_lakebase.md and the upload path in 09_orchestration.md.
+Checked by hand, not automated. The upload route was exercised on the same code running locally (09_orchestration.md), not on the deployed app.
 """
     write("10_app.md", "Databricks App", "Proves the app is deployed and running with its resources, and maps each screen to a business step and its data.", body)
 

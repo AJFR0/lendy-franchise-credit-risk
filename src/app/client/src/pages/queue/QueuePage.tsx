@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, Textarea, useAnalyticsQuery } from '@databricks/appkit-ui/react';
-import { CheckCircle2, FileText, History } from 'lucide-react';
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Skeleton, Textarea, useAnalyticsQuery } from '@databricks/appkit-ui/react';
+import { CheckCircle2, FileText, History, RotateCcw } from 'lucide-react';
 import { Band, Chip, EmptyNote, ErrorNote, Meter, PageHeader, Source, Status, Th, statusLabel } from '../../components/ui-bits';
-import { bandTone, fmtInt, fmtPct, fmtUsd, fmtWhen, toNum } from '../../lib/format';
+import { bandTone, fmtInt, fmtPct, fmtUsd, fmtWhen, toBool, toNum } from '../../lib/format';
 
 type Loan = {
   loan_id: string; brand_name: string; region: string; project_state: string; approval_date: string;
@@ -12,9 +12,11 @@ type Loan = {
   decision: string; assigned_to: string | null; notes: string | null; decided_by: string | null; decided_at: string | null;
 };
 type HistoryRow = { event: string; detail: string | null; changed_by: string; changed_at: string };
-type SummaryRow = { risk_band: string; decision: string; loans: number; amount: number };
+type SummaryRow = { risk_band: string; decision: string; fdd_risk_tier: string; loans: number; amount: number };
+type ListResponse = { rows: Loan[]; total: number; amount: number };
 
 const BANDS = ['High', 'Medium', 'Low'] as const;
+const TIERS = ['High', 'Medium', 'Low', 'No FDD on file'] as const;
 const DECISION_FILTERS = ['PENDING_REVIEW', 'APPROVED_TO_FUND', 'RESTRUCTURE', 'DECLINED'] as const;
 const ACTIONS: { value: string; label: string }[] = [
   { value: 'APPROVED_TO_FUND', label: 'Approve to fund' },
@@ -35,7 +37,11 @@ function hasFdd(tier: string | null | undefined): boolean {
 export function QueuePage() {
   const [band, setBand] = useState<string>('High');
   const [decision, setDecision] = useState<string>('PENDING_REVIEW');
+  const [tier, setTier] = useState<string>('ALL');
+  const [brandInput, setBrandInput] = useState('');
+  const [brand, setBrand] = useState('');
   const [loans, setLoans] = useState<Loan[] | null>(null);
+  const [match, setMatch] = useState<{ total: number; amount: number } | null>(null);
   const [summary, setSummary] = useState<SummaryRow[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -52,13 +58,22 @@ export function QueuePage() {
       const q = new URLSearchParams({ limit: '50' });
       if (band !== 'ALL') q.set('band', band);
       if (decision !== 'ALL') q.set('decision', decision);
-      const [rows, sum] = await Promise.all([getJson<Loan[]>(`/api/queue?${q.toString()}`), getJson<SummaryRow[]>('/api/queue/summary')]);
-      setLoans(rows);
+      if (tier !== 'ALL') q.set('tier', tier);
+      if (brand) q.set('brand', brand);
+      const [list, sum] = await Promise.all([getJson<ListResponse>(`/api/queue?${q.toString()}`), getJson<SummaryRow[]>('/api/queue/summary')]);
+      setLoans(list.rows);
+      setMatch({ total: Number(list.total), amount: Number(list.amount) });
       setSummary(sum);
     } catch (e) {
       setError((e as Error).message);
     }
-  }, [band, decision]);
+  }, [band, decision, tier, brand]);
+
+  // search as the officer types, without a request per keystroke
+  useEffect(() => {
+    const t = window.setTimeout(() => setBrand(brandInput.trim()), 300);
+    return () => window.clearTimeout(t);
+  }, [brandInput]);
 
   const loadDetail = useCallback(async (id: string) => {
     try {
@@ -80,7 +95,8 @@ export function QueuePage() {
     void loadDetail(id);
   };
 
-  const save = async () => {
+  // `reopen` sends the loan back to Pending review; the history keeps both steps
+  const save = async (reopen = false) => {
     if (!selected) return;
     setSaving(true);
     setSaved(false);
@@ -88,7 +104,7 @@ export function QueuePage() {
       const r = await fetch(`/api/queue/${selected}/decision`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ decision: choice, notes }),
+        body: JSON.stringify({ decision: reopen ? 'PENDING_REVIEW' : choice, notes }),
       });
       if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
       setSaved(true);
@@ -101,12 +117,13 @@ export function QueuePage() {
     }
   };
 
-  const count = (b: string, d?: string) => summary.filter((s) => s.risk_band === b && (!d || s.decision === d)).reduce((a, s) => a + Number(s.loans), 0);
-  const amount = (b: string, d?: string) => summary.filter((s) => s.risk_band === b && (!d || s.decision === d)).reduce((a, s) => a + Number(s.amount), 0);
+  const pick = (b: string, d?: string, t?: string) => summary.filter((s) => s.risk_band === b && (!d || s.decision === d) && (!t || s.fdd_risk_tier === t));
+  const count = (b: string, d?: string, t?: string) => pick(b, d, t).reduce((a, s) => a + Number(s.loans), 0);
+  const amount = (b: string, d?: string, t?: string) => pick(b, d, t).reduce((a, s) => a + Number(s.amount), 0);
   const decided = summary.filter((s) => s.decision !== 'PENDING_REVIEW').reduce((a, s) => a + Number(s.loans), 0);
   const maxPd = Math.max(0.01, ...(loans ?? []).map((x) => toNum(x.default_probability) ?? 0));
   const l = detail?.loan;
-  const brandFacts = useMemo(() => (l ? registry.data?.find((r) => r.brand_name === l.brand_name && r.is_current) : undefined), [registry.data, l]);
+  const brandFacts = useMemo(() => (l ? registry.data?.find((r) => r.brand_name === l.brand_name && toBool(r.is_current)) : undefined), [registry.data, l]);
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6">
@@ -134,7 +151,8 @@ export function QueuePage() {
             <div className="flex flex-wrap items-center gap-2">
               {BANDS.map((b) => (
                 <Button key={b} size="sm" variant={band === b ? 'default' : 'outline'} onClick={() => setBand(b)} aria-pressed={band === b}>
-                  {b} · {fmtInt(count(b, decision === 'ALL' ? undefined : decision))}
+                  {b}
+                  {!brand && ` · ${fmtInt(count(b, decision === 'ALL' ? undefined : decision, tier === 'ALL' ? undefined : tier))}`}
                 </Button>
               ))}
               <Button size="sm" variant={band === 'ALL' ? 'default' : 'outline'} onClick={() => setBand('ALL')} aria-pressed={band === 'ALL'}>
@@ -152,11 +170,36 @@ export function QueuePage() {
                 </select>
               </label>
             </div>
-            <CardDescription>Approved, not yet funded. Riskiest first; showing up to 50.</CardDescription>
+            <div className="flex flex-wrap items-center gap-2">
+              <Input aria-label="Find a brand" className="h-9 w-56" placeholder="Find a brand…" value={brandInput} onChange={(e) => setBrandInput(e.target.value)} maxLength={60} />
+              <label className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
+                Brand disclosure
+                <select aria-label="Brand disclosure risk tier" className="rounded-md border bg-background px-2 py-1.5 text-sm text-foreground" value={tier} onChange={(e) => setTier(e.target.value)}>
+                  <option value="ALL">All</option>
+                  {TIERS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <CardDescription>
+              {match && loans && match.total > 0 ? (
+                <>
+                  <span className="font-medium text-foreground">
+                    {fmtInt(match.total)} {match.total === 1 ? 'loan' : 'loans'} worth {fmtUsd(match.amount)} match.
+                  </span>{' '}
+                  Approved, not yet funded; riskiest first{match.total > loans.length ? `, first ${loans.length} shown` : ''}.
+                </>
+              ) : (
+                'Approved, not yet funded; riskiest first.'
+              )}
+            </CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto">
             {loans === null && !error && <Skeleton className="h-96 w-full" />}
-            {loans && loans.length === 0 && <EmptyNote>No loans match these filters. Try another band or status.</EmptyNote>}
+            {loans && loans.length === 0 && <EmptyNote>No loans match these filters. Try another band, status, disclosure tier or brand.</EmptyNote>}
             {loans && loans.length > 0 && (
               <table className="w-full text-sm">
                 <thead>
@@ -303,6 +346,11 @@ export function QueuePage() {
                     <Button onClick={() => void save()} disabled={saving}>
                       {saving ? 'Saving…' : 'Save decision'}
                     </Button>
+                    {l.decision !== 'PENDING_REVIEW' && (
+                      <Button variant="ghost" onClick={() => void save(true)} disabled={saving}>
+                        <RotateCcw className="h-4 w-4" /> Reopen for review
+                      </Button>
+                    )}
                     {saved && (
                       <span className="flex items-center gap-1 text-xs text-success">
                         <CheckCircle2 className="h-4 w-4" /> Saved with a history entry

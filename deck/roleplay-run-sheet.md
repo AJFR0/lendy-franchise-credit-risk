@@ -43,7 +43,7 @@ Question to the room: "Does that concentration by brand match what you see?"
 
 **Stop 2: Underwriting queue (about 3 minutes).**
 - TELL: "Now one loan a credit officer would open this morning."
-- SHOW: Underwriting queue. Click "All bands", open Glass Doctor, AZ, $250,000. Read: default probability 21.1%, band High; reasons: "Brand's prior charge-off rate 42.9% (portfolio 8.8%)", "Interest rate 8.00%". Then the disclosure block: outlet count shrank 5.1%; 5.8% outlet exit rate; 3 litigation matters disclosed; outlets start and end; the quoted Item 20 row; "read from the filed PDF by ai_parse_document". Choose Restructure, type a note, Save. Point at the history line.
+- SHOW: Underwriting queue. Set "Brand disclosure" to High, then click "All bands": 16 pending loans worth $3.5M whose brand's own filing is High risk (the 3 Dickey's Barbecue Pit loans from slide 3 are in this list; "Find a brand" finds any brand). Open Glass Doctor, AZ, $250,000. Read: default probability 21.1%, band High; reasons: "Brand's prior charge-off rate 42.9% (portfolio 8.8%)", "Interest rate 8.00%". Then the disclosure block: outlet count shrank 5.1%; 5.8% outlet exit rate; 3 litigation matters disclosed; outlets start and end; the quoted Item 20 row; "read from the filed PDF by ai_parse_document". Choose Restructure, type a note, Save. Point at the history line.
 - TELL: "For the Head of Credit: the reasons and the brand's own disclosure are on one screen, and the decision with its reason is on record. Tonight's refresh updates the score and never overwrites that decision."
 
 **Stop 3: Franchise registry (about 90 seconds).**
@@ -100,7 +100,7 @@ Never click: pipeline refresh, redeploy, or anything in the workspace UI you hav
 
 ## Pre-flight checklist
 - App open and warm on Portfolio; SQL warehouse running; Genie asked one question already.
-- The demo loan is back to Pending review.
+- The demo loan is at Pending review (after a rehearsal, open it and click "Reopen for review").
 - No pipeline or job run since the evidence was generated.
 - Deck PDF open; screenshots of each demo stop ready.
 - Timer visible; the short close on a sticky note.

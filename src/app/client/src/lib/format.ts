@@ -4,6 +4,10 @@ export function toNum(v: unknown): number | null {
   const n = typeof v === 'number' ? v : Number(v);
   return Number.isFinite(n) ? n : null;
 }
+/** Analytics booleans arrive as the strings "true" / "false", and "false" is truthy: never test them directly. */
+export function toBool(v: unknown): boolean {
+  return v === true || v === 'true' || v === 1 || v === '1';
+}
 export function fmtInt(v: unknown): string {
   const n = toNum(v);
   return n === null ? '–' : Math.round(n).toLocaleString('en-US');

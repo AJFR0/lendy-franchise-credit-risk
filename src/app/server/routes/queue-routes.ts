@@ -9,11 +9,18 @@ interface AppKitWithLakebase {
 
 const DECISIONS = ['PENDING_REVIEW', 'APPROVED_TO_FUND', 'DECLINED', 'RESTRUCTURE'] as const;
 const DecisionBody = z.object({ decision: z.enum(DECISIONS), notes: z.string().max(2000).optional() });
+const TIERS = ['High', 'Medium', 'Low', 'No FDD on file'] as const;
 const ListQuery = z.object({
   band: z.enum(['High', 'Medium', 'Low']).optional(),
   decision: z.enum(DECISIONS).optional(),
+  tier: z.enum(TIERS).optional(),
+  brand: z.string().trim().min(1).max(60).optional(),
   limit: z.coerce.number().int().min(1).max(200).default(50),
 });
+// One WHERE for the page of rows and for its totals, so the count shown always matches the filters.
+const LIST_WHERE = `WHERE ($1::text IS NULL OR risk_band = $1) AND ($2::text IS NULL OR decision = $2)
+  AND ($3::text IS NULL OR coalesce(fdd_risk_tier, 'No FDD on file') = $3)
+  AND ($4::text IS NULL OR brand_name ILIKE '%' || $4::text || '%')`;
 
 function userOf(req: Request): string {
   const email = req.headers['x-forwarded-email'];
@@ -29,8 +36,9 @@ export function setupQueueRoutes(appkit: AppKitWithLakebase) {
     app.get('/api/queue/summary', async (_req, res) => {
       try {
         const { rows } = await appkit.lakebase.query(
-          `SELECT risk_band, decision, count(*)::int AS loans, coalesce(sum(gross_approval), 0)::float8 AS amount
-           FROM underwriting.queue GROUP BY 1, 2`,
+          `SELECT risk_band, decision, coalesce(fdd_risk_tier, 'No FDD on file') AS fdd_risk_tier,
+                  count(*)::int AS loans, coalesce(sum(gross_approval), 0)::float8 AS amount
+           FROM underwriting.queue GROUP BY 1, 2, 3`,
         );
         res.json(rows);
       } catch (err) {
@@ -45,15 +53,21 @@ export function setupQueueRoutes(appkit: AppKitWithLakebase) {
         res.status(400).json({ error: 'Invalid filter' });
         return;
       }
-      const { band, decision, limit } = parsed.data;
+      const { band, decision, tier, brand, limit } = parsed.data;
+      const filters = [band ?? null, decision ?? null, tier ?? null, brand ?? null];
       try {
-        const { rows } = await appkit.lakebase.query(
-          `SELECT ${COLS} FROM underwriting.queue
-           WHERE ($1::text IS NULL OR risk_band = $1) AND ($2::text IS NULL OR decision = $2)
-           ORDER BY default_probability DESC, gross_approval DESC LIMIT $3`,
-          [band ?? null, decision ?? null, limit],
-        );
-        res.json(rows);
+        const [list, totals] = await Promise.all([
+          appkit.lakebase.query(
+            `SELECT ${COLS} FROM underwriting.queue ${LIST_WHERE}
+             ORDER BY default_probability DESC, gross_approval DESC LIMIT $5`,
+            [...filters, limit],
+          ),
+          appkit.lakebase.query(
+            `SELECT count(*)::int AS total, coalesce(sum(gross_approval), 0)::float8 AS amount FROM underwriting.queue ${LIST_WHERE}`,
+            filters,
+          ),
+        ]);
+        res.json({ rows: list.rows, total: totals.rows[0]?.total ?? 0, amount: totals.rows[0]?.amount ?? 0 });
       } catch (err) {
         console.error('queue list failed:', (err as Error).message);
         res.status(500).json({ error: 'Could not read the underwriting queue' });
@@ -88,12 +102,15 @@ export function setupQueueRoutes(appkit: AppKitWithLakebase) {
       const user = userOf(req);
       const { decision, notes } = parsed.data;
       try {
-        // one statement: update only human-owned columns and write the history row
+        // one statement: update only human-owned columns and write the history row.
+        // Reopening (back to PENDING_REVIEW) clears who decided and when; the history keeps the trail.
         const { rows } = await appkit.lakebase.query(
           `WITH prev AS (SELECT decision FROM underwriting.queue WHERE loan_id = $1),
            up AS (
              UPDATE underwriting.queue
-             SET decision = $2, notes = $3, assigned_to = coalesce(assigned_to, $4), decided_by = $4, decided_at = now()
+             SET decision = $2, notes = $3, assigned_to = coalesce(assigned_to, $4),
+                 decided_by = CASE WHEN $2::text = 'PENDING_REVIEW' THEN NULL ELSE $4::text END,
+                 decided_at = CASE WHEN $2::text = 'PENDING_REVIEW' THEN NULL ELSE now() END
              WHERE loan_id = $1 RETURNING loan_id, decision
            ),
            hist AS (

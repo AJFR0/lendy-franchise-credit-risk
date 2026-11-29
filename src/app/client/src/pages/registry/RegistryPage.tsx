@@ -2,7 +2,7 @@ import { Fragment, useMemo, useRef, useState } from 'react';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Input, Skeleton, useAnalyticsQuery } from '@databricks/appkit-ui/react';
 import { ArrowRight, ChevronDown, ChevronRight, FileText, FileUp, ScanText } from 'lucide-react';
 import { Band, Chip, EmptyNote, ErrorNote, Meter, PageHeader, Source, Status, Th } from '../../components/ui-bits';
-import { fmtInt, fmtPct, fmtUsd, toNum, type Tone } from '../../lib/format';
+import { fmtInt, fmtPct, fmtUsd, toBool, toNum, type Tone } from '../../lib/format';
 
 type UploadState = { kind: 'idle' } | { kind: 'busy' } | { kind: 'done'; message: string } | { kind: 'error'; message: string };
 
@@ -137,6 +137,7 @@ export function RegistryPage() {
               <tbody>
                 {accepted.map((r) => {
                   const isOpen = open === r.file_name;
+                  const isCurrent = toBool(r.is_current);
                   const exit = toNum(r.outlet_exit_rate_pct);
                   return (
                     <Fragment key={r.file_name}>
@@ -151,10 +152,10 @@ export function RegistryPage() {
                           <div className="font-medium text-foreground">{r.brand_name}</div>
                           <div className="text-xs text-muted-foreground">
                             Filing year {r.issuance_year ?? '–'}
-                            {!r.is_current && ' · older filing'}
+                            {!isCurrent && ' · older filing'}
                           </div>
                         </td>
-                        <td className="py-2.5 pr-3">{r.is_current ? <Band value={r.fdd_risk_tier} /> : <span className="text-xs text-muted-foreground">–</span>}</td>
+                        <td className="py-2.5 pr-3">{isCurrent ? <Band value={r.fdd_risk_tier} /> : <span className="text-xs text-muted-foreground">–</span>}</td>
                         <td className="w-44 py-2.5 pr-3">
                           <Meter value={exit} max={maxExit} tone={exitTone(exit)} label={fmtPct(exit)} />
                         </td>
@@ -193,7 +194,7 @@ export function RegistryPage() {
                                 </div>
                                 <div className="text-xs text-muted-foreground">{r.royalty_note}</div>
                                 <div className="mt-1">
-                                  Item 19 performance figures: {r.has_financial_performance_rep ? 'provided' : 'not provided'}
+                                  Item 19 performance figures: {toBool(r.has_financial_performance_rep) ? 'provided' : 'not provided'}
                                   {toNum(r.avg_unit_revenue) !== null && ` · average unit revenue ${fmtUsd(r.avg_unit_revenue)}`}
                                 </div>
                                 <div>Litigation matters disclosed: {fmtInt(r.litigation_case_count)}</div>
@@ -205,9 +206,10 @@ export function RegistryPage() {
                                   {toNum(r.min_outlet_confidence) !== null && <span className="text-xs text-muted-foreground">lowest confidence on outlet counts {toNum(r.min_outlet_confidence)?.toFixed(2)}</span>}
                                 </div>
                                 <div className="mt-1 text-xs text-muted-foreground">
-                                  Franchisor named in the document: {r.franchisor_name}. {r.review_reasons}
+                                  Franchisor named in the document: {String(r.franchisor_name ?? 'not found').replace(/\.+$/, '')}. {r.review_reasons}
                                 </div>
-                                {r.is_current && r.fdd_risk_reasons && <div className="mt-1 text-xs">Risk tier reasons: {r.fdd_risk_reasons}</div>}
+                                {isCurrent && r.fdd_risk_reasons && <div className="mt-1 text-xs">Risk tier reasons: {r.fdd_risk_reasons}</div>}
+                                {!isCurrent && <div className="mt-1 text-xs text-muted-foreground">Older filing: kept for the trend, not used for the risk tier.</div>}
                               </div>
                             </div>
                           </td>
