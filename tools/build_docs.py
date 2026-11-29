@@ -1,4 +1,5 @@
-"""Render README.md, the deck, the role-play run sheet and the form answers from their templates using evidence/headlines.json, so no number in either is typed.
+"""Render README.md and the deck from their templates using evidence/headlines.json, so no number in either is typed.
+Any `*.template.md` in notes_local/ (personal notes, not committed) is rendered the same way.
 
 Usage: python3 tools/build_docs.py [path/to/markdown_to_pdf.py]
 Writes README.md and deck/lendy-franchise-credit-deck.md; with the converter path it also writes the deck PDF
@@ -45,8 +46,10 @@ def render(template, out):
 readme = render("README.template.md", "README.md")
 assert len(readme) <= 9000, f"README.md is {len(readme)} characters; the evaluator reads only the first 9,000"
 render(os.path.join("deck", "deck_template.md"), os.path.join("deck", "lendy-franchise-credit-deck.md"))
-render(os.path.join("deck", "roleplay-run-sheet.template.md"), os.path.join("deck", "roleplay-run-sheet.md"))
-render(os.path.join("deck", "submission-form-answers.template.md"), os.path.join("deck", "submission-form-answers.md"))
+local = os.path.join(ROOT, "notes_local")
+for name in sorted(os.listdir(local)) if os.path.isdir(local) else []:
+    if name.endswith(".template.md"):
+        render(os.path.join("notes_local", name), os.path.join("notes_local", name[: -len(".template.md")] + ".md"))
 if len(sys.argv) > 1:
     deck = os.path.join(ROOT, "deck", "lendy-franchise-credit-deck.md")
     subprocess.run([sys.executable, sys.argv[1], "--input", deck, "--output", deck[:-3] + ".pdf", "--css", os.path.join(ROOT, "deck", "deck.css")], check=True)
