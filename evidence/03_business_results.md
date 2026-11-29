@@ -1,6 +1,6 @@
 # Business results
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
 
 The answers the Chief Risk Officer and Head of Credit care about, as query results from the gold tables.
 

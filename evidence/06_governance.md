@@ -1,6 +1,6 @@
 # Unity Catalog governance
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:22 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the same query returns different rows and masked values per persona, enforced by Unity Catalog on the table the app and Genie read.
 

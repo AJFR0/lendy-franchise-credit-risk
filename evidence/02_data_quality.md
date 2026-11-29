@@ -1,6 +1,6 @@
 # Data quality
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves bad records are caught and kept with a reason, every landed loan is accounted for, and unverified FDD filings are held back.
 

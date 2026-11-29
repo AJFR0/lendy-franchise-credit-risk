@@ -13,11 +13,12 @@ PRIORITY = [
     "README.md", "evidence/HEADLINES.md", "evidence/03_business_results.md", "evidence/05_ai_evaluation.md",
     "evidence/01_pipeline_run.md", "evidence/02_data_quality.md", "evidence/04_ai_output.md", "evidence/06_governance.md",
     "evidence/07_lakebase.md", "evidence/08_genie.md", "evidence/09_orchestration.md", "evidence/10_app.md",
-    "evidence/00_data_inventory.md", "DECISIONS.md", "EVAL_PROTOCOL.md", "BUILD_LOG.md", "USE_CASE.md",
-    "src/pipeline/04_franchise_registry.sql", "src/pipeline/02_silver_loans.sql", "src/governance/governance.sql",
-    "src/pipeline/05_gold.sql", "src/serve/sync_underwriting_queue.py", "resources/lendy.job.yml",
-    "src/pipeline/01_bronze.sql", "src/pipeline/03_fdd_sections_table.py", "resources/lendy.pipeline.yml",
-    "src/app/server/routes/queue-routes.ts", "src/ai/train_and_score.py", "src/genie/questions.json", "databricks.yml",
+    "evidence/00_data_inventory.md", "DECISIONS.md", "EVAL_PROTOCOL.md", "BUILD_LOG.md",
+    "src/ai/train_and_score.py", "src/pipeline/04_franchise_registry.sql", "src/governance/governance.sql",
+    "src/serve/sync_underwriting_queue.py", "src/pipeline/02_silver_loans.sql", "resources/lendy.job.yml",
+    "src/pipeline/03_fdd_sections_table.py", "src/pipeline/01_bronze.sql", "resources/lendy.pipeline.yml",
+    "src/pipeline/05_gold.sql", "src/genie/questions.json", "USE_CASE.md", "src/app/server/routes/queue-routes.ts",
+    "databricks.yml",
 ]
 
 committed = set(subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n"))

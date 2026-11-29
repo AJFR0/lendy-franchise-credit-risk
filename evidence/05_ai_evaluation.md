@@ -1,10 +1,10 @@
 # AI evaluation and iteration
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
 
 How the model and the extraction were judged against rules written before results existed, including a result that was withdrawn.
 
-## Default model vs the baseline fixed in EVAL_PROTOCOL.md (model version 3)
+## Default model vs the baseline fixed in EVAL_PROTOCOL.md (model version 4)
 Train: 23381 resolved loans approved FY2010-2016. Test: 13239 resolved loans approved FY2017-2019 (charge-off rate 12.5%). Features: only what was known at approval.
 
 | metric | model | baseline_brand_history_only |

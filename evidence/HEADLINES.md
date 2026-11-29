@@ -1,6 +1,6 @@
 # Headline figures
 
-Generated 2026-11-29 18:14 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:25 UTC by tools/generate_evidence.py from the live workspace.
 
 The only numbers used in the README and deck, each with what it is a share of and whether it is measured. All measured figures are from public SBA data, not Lendy's own book.
 

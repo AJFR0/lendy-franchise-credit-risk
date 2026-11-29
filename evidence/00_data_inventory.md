@@ -1,6 +1,6 @@
 # Raw data inventory
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the journey starts from raw public files in a Unity Catalog volume, and lists the real data issues the build has to handle.
 

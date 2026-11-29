@@ -1,6 +1,6 @@
 # Databricks App
 
-Generated 2026-11-29 18:14 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:25 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the app is deployed and running with its resources, and maps each screen to a business step and its data.
 

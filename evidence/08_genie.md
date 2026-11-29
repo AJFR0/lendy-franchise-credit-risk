@@ -1,6 +1,6 @@
 # Genie Agent benchmark
 
-Generated 2026-11-29 18:14 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:25 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the Genie Agent answers the business questions correctly, checked against SQL we trust.
 
@@ -57,7 +57,7 @@ Genie returned:
 | Embroidme | 31 | 15 | 0.4839 |
 | Mr Appliance | 63 | 28 | 0.4444 |
 
-Genie SQL: `WITH `ranked_brands` AS ( SELECT `brand_name`, `resolved_loans`, `charged_off_loans`, `chargeoff_rate`, RANK() OVER (ORDER BY `chargeoff_rate` DESC, `brand_name` ASC) AS `rnk` FROM `lendy_catalog`.`main`.`gold_franchise_risk_profile` WHERE `resolved_loans` >= 30 AND `chargeoff_rate` IS NOT NULL AND `brand_name` IS NOT NULL ) SELECT `brand_name`, `resolved_loans`, `charged_off_loans`, `chargeoff_rate` FROM `ranked_bra`
+Genie SQL: `WITH ranked_brands AS ( SELECT `brand_name`, `resolved_loans`, `charged_off_loans`, `chargeoff_rate`, RANK() OVER (ORDER BY `chargeoff_rate` DESC, `brand_name` ASC) AS `rnk` FROM `lendy_catalog`.`main`.`gold_franchise_risk_profile` WHERE `resolved_loans` >= 30 AND `chargeoff_rate` IS NOT NULL AND `brand_name` IS NOT NULL ) SELECT `brand_name`, `resolved_loans`, `charged_off_loans`, `chargeoff_rate` FROM ranked_brands`
 
 ### 3. How many pending loans are in each risk band and what is the total approved amount per band?
 Verdict: **MATCH** (Genie status COMPLETED)
@@ -124,7 +124,7 @@ Genie returned:
 | Snap Fitness | outlet count shrank 8.0%; 8.8% outlet exit rate; 4 litigation matters disclosed |
 | Vision Source | 10.5% of franchised outlets exited in 2022; no financial performance representation (Item 19) |
 
-Genie SQL: `SELECT `brand_name`, `fdd_risk_reasons` FROM `lendy_catalog`.`main`.`gold_franchise_risk_profile` WHERE `fdd_risk_tier` = 'High' AND `brand_name` IS NOT NULL ORDER BY `brand_name``
+Genie SQL: `SELECT `brand_name`, `fdd_risk_reasons` FROM `lendy_catalog`.`main`.`gold_franchise_risk_profile` WHERE `fdd_risk_tier` = 'High' AND `brand_name` IS NOT NULL AND `fdd_risk_reasons` IS NOT NULL ORDER BY `brand_name` ASC`
 
 ### 6. What is the total charged-off amount by approval fiscal year?
 Verdict: **MATCH** (Genie status COMPLETED)
@@ -164,7 +164,7 @@ Genie returned:
 |---|---|
 | 6 | 2062500.0 |
 
-Genie SQL: `SELECT COUNT(*) AS pending_loans, ROUND(SUM(`gross_approval`), 0) AS approved_amount FROM `lendy_catalog`.`main`.`gold_loan_scores` WHERE `loan_status` = 'COMMIT' AND `fdd_risk_tier` = 'High'`
+Genie SQL: `SELECT COUNT(*) AS `pending_loans`, ROUND(SUM(`gross_approval`), 0) AS `approved_amount` FROM `lendy_catalog`.`main`.`gold_loan_scores` WHERE `loan_status` = 'COMMIT' AND `fdd_risk_tier` = 'High'`
 
 ### 8. In the test split, what is the charge-off rate for each risk band?
 Verdict: **MATCH (same values, shown as percent)** (Genie status COMPLETED)
@@ -183,4 +183,4 @@ Genie returned:
 | Low | 6.612879988474283 |
 | Medium | 16.316292403248926 |
 
-Genie SQL: `SELECT `risk_band`, 100 * (try_divide(SUM(`charged_off`),COUNT(`charged_off`))) AS `chargeoff_rate_pct` FROM `lendy_catalog`.`main`.`gold_loan_scores` WHERE `data_split` = 'test' AND `charged_off` IS NOT NULL AND `risk_band` IS NOT NULL GROUP BY `risk_band` ORDER BY `risk_band``
+Genie SQL: `SELECT `risk_band`, try_divide(100 * SUM(`charged_off`),COUNT(`charged_off`)) AS `chargeoff_rate_pct` FROM `lendy_catalog`.`main`.`gold_loan_scores` WHERE `data_split` = 'test' AND `charged_off` IS NOT NULL AND `risk_band` IS NOT NULL GROUP BY `risk_band` ORDER BY `risk_band``

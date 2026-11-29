@@ -3,8 +3,8 @@
 # MAGIC dbutils.library.restartPython()
 
 # COMMAND ----------
-# Train the franchise default model on what was known at approval, compare with the baseline fixed in
-# EVAL_PROTOCOL.md, register it in Unity Catalog, score every loan and store the top reasons per loan.
+# Train on what was known at approval, compare with the EVAL_PROTOCOL.md baseline, register in
+# Unity Catalog, score every loan, store the top reasons.
 import json
 from datetime import datetime, timezone
 
@@ -21,7 +21,7 @@ CAT, SCH = dbutils.widgets.get("catalog"), dbutils.widgets.get("schema")
 FQ = f"{CAT}.{SCH}"
 MODEL_NAME = f"{FQ}.franchise_default_model"
 TRAIN_FY, TEST_FY = (2010, 2016), (2017, 2019)
-SMOOTH_K = 10  # pseudo-observations pulling a brand's prior rate toward the portfolio rate
+SMOOTH_K = 10  # pulls a brand's prior rate toward the portfolio rate
 
 # COMMAND ----------
 raw = spark.table(f"{FQ}.gold_loan_features").toPandas()
@@ -34,10 +34,10 @@ raw["charged_off"] = pd.to_numeric(raw["charged_off"], errors="coerce")
 resolved = raw[raw["charged_off"].notna()]
 train = resolved[resolved["approval_fy"].between(*TRAIN_FY)].copy()
 test = resolved[resolved["approval_fy"].between(*TEST_FY)].copy()
-portfolio_rate = float(train["charged_off"].mean())  # from training data only
+portfolio_rate = float(train["charged_off"].mean())  # training data only
 
 CATS = ["rate_type", "processing_method", "naics_sector", "business_type", "business_age", "region", "collateral_ind"]
-# term_months is deliberately NOT a feature: the public file carries the revised term (see EVAL_PROTOCOL note).
+# term_months is NOT a feature: the public file carries the revised term (EVAL_PROTOCOL note).
 NUMS = ["log_amount", "guaranteed_share", "interest_rate", "jobs_supported",
         "prior_brand_loans", "prior_brand_rate_smoothed"]
 FEATURES = NUMS + CATS
@@ -88,7 +88,7 @@ mlflow.set_registry_uri("databricks-uc")
 mlflow.set_experiment(f"/Users/{spark.sql('select current_user()').first()[0]}/lendy_franchise_default")
 params = dict(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=100, subsample=0.8,
               subsample_freq=1, colsample_bytree=0.8, reg_lambda=5.0, random_state=42, verbose=-1)
-with mlflow.start_run(run_name="lgbm_point_in_time_v2_no_term") as run:
+with mlflow.start_run(run_name="lgbm_no_term") as run:
     model = lgb.LGBMClassifier(**params).fit(Xtr, ytr)
     p_te = model.predict_proba(Xte)[:, 1]
     m_model = evaluate(test, yte, p_te)
@@ -101,7 +101,7 @@ with mlflow.start_run(run_name="lgbm_point_in_time_v2_no_term") as run:
 model_version = str(info.registered_model_version)
 
 # COMMAND ----------
-# Score every loan (including pending, undisbursed ones) and keep the three largest risk-increasing contributions.
+# Score every loan (pending ones too) and keep the three largest risk-increasing contributions.
 Xall = featurize(raw)
 pd_all = model.predict_proba(Xall)[:, 1]
 contrib = model.booster_.predict(Xall, pred_contrib=True)[:, :-1]
@@ -111,6 +111,8 @@ hi_cut, med_cut = float(np.quantile(p_tr, 0.9)), float(np.quantile(p_tr, 0.7))
 
 def describe(feature, row):
     v = row[feature]
+    if pd.isna(v):
+        return f"{LABELS[feature]}: not recorded"
     if feature == "log_amount":
         return f"Loan amount ${np.expm1(v):,.0f}"
     if feature == "prior_brand_rate_smoothed":

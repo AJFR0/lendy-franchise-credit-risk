@@ -15,3 +15,6 @@
 | 2026-11-29 | Lakebase project `lendy-underwriting` + sync task: 3,257 pending loans scored, 3,244 queue rows (13 source rows share a loan key with another row and collapse into one) | Queue live; duplicate-key rows listed as a known limit |
 | 2026-11-29 | Genie Agent created from a reproducible definition; 8 benchmark questions with trusted SQL | 6 exact matches, 2 returned the same rates as percentages (instructions tell Genie to show percentages); comparison updated to recognise that and label it |
 | 2026-11-29 | App (AppKit): four screens, governed queries run as the signed-in user, decisions written to Lakebase | First deploy failed: the build describes each query as the app's service principal, which had no catalog access. Granted it minimal access; with no entitlements row the row filter returns it zero loans |
+| 2026-11-29 | Evidence pack generated from the live workspace by `tools/generate_evidence.py` (SQL results, pipeline event log, job run outputs, Genie Conversation API, Lakebase) | 12 files, each under 9,000 characters |
+| 2026-11-29 | Reason text showed "nan" for a blank business age | Now "not recorded"; final full job run and evidence regenerated |
+| 2026-11-29 | Deck written from HEADLINES.md and rendered to PDF; each page checked as an image | 12 slides, no overflow |

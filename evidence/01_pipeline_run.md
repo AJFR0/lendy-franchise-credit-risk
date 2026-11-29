@@ -1,10 +1,10 @@
 # Lakeflow pipeline run
 
-Generated 2026-11-29 18:10 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 18:21 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the Lakeflow Spark Declarative Pipeline ran in the workspace, with row counts per table and expectation results from its event log.
 
-Pipeline `lendy-franchise-credit-pipeline` (serverless, id `2f0d60bb-4e14-4ca3-93e5-af0e0f311daa`), latest update `da393c7e-b281-4424-9a22-82030429189c`: **COMPLETED** (created 2026-11-29T17:18:47.701Z).
+Pipeline `lendy-franchise-credit-pipeline` (serverless, id `2f0d60bb-4e14-4ca3-93e5-af0e0f311daa`), latest update `4e0870c8-efbe-438f-b1fd-313cda388ed5`: **COMPLETED** (created 2026-11-29T18:17:30.690Z).
 
 ## Rows per table after the run
 | table_name | rows |
