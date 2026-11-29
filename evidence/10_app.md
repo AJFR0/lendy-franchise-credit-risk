@@ -1,6 +1,6 @@
 # Databricks App
 
-Generated 2026-11-29 21:06 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-29 21:17 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the app is deployed and running with its resources, and maps each screen to a business step and its data.
 
@@ -29,8 +29,6 @@ Finding stated in each page lead; every number has its unit, period and source; 
 
 ## Runtime log (startup)
 ```
-2026-11-29T20:23:50Z [APP] $ NODE_ENV=production node --env-file-if-exists=./.env ./dist/server.js
-2026-11-29T20:23:50Z [APP] ./.env not found. Continuing without it.
 2026-11-29T20:38:56Z [APP] $ NODE_ENV=production node --env-file-if-exists=./.env ./dist/server.js
 2026-11-29T20:38:56Z [APP] ./.env not found. Continuing without it.
 2026-11-29T20:38:57Z [APP] [appkit:lakebase] Lakebase SP pool initialized
@@ -38,7 +36,7 @@ Finding stated in each page lead; every number has its unit, period and source; 
 2026-11-29T20:38:57Z [APP] [appkit:server] Server running on http://0.0.0.0:8000
 2026-11-29T20:38:57Z [APP] [appkit:server] Mode: production (static)
 ```
-`[APP]` log lines containing "error": 1.
+`[APP]` log lines containing "error" since the current deployment started: 0.
 
 ## Limits
 Route-by-route HTTP checks against the deployed app with a user session are not automated here. The screens were exercised against the same code running locally with the same workspace resources; the decision write path is exercised at the database level in 07_lakebase.md and the upload path in 09_orchestration.md.

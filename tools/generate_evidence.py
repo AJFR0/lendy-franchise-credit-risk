@@ -487,8 +487,11 @@ def f10():
         kind = next(k for k in r if k not in ("name", "description"))
         res.append([r["name"], kind, r[kind].get("permission", "")])
     logs = subprocess.run([CLI, "apps", "logs", APP, "--profile", PROFILE], capture_output=True, text=True).stdout
-    app_lines = "\n".join(l[:170] for l in logs.splitlines() if "[APP]" in l and "error" not in l.lower())[-700:]
-    errors = sum(1 for l in logs.splitlines() if "[APP]" in l and "error" in l.lower())
+    lines = [l for l in logs.splitlines() if "[APP]" in l]
+    last_start = max((i for i, l in enumerate(lines) if "node --env-file" in l), default=0)  # the current deployment's start
+    current = lines[last_start:]
+    app_lines = "\n".join(l[:170] for l in current)[-700:]
+    errors = sum(1 for l in current if "error" in l.lower())
     body = f"""App `{APP}` (AppKit: React + Node, `src/app/`): status **{a['app_status']['state']}** ({a['app_status']['message']}); active deployment **{a['active_deployment']['status']['state']}**.
 
 ## Resources and user scopes
@@ -511,7 +514,7 @@ Finding stated in each page lead; every number has its unit, period and source; 
 ```
 {app_lines}
 ```
-`[APP]` log lines containing "error": {errors}.
+`[APP]` log lines containing "error" since the current deployment started: {errors}.
 
 ## Limits
 Route-by-route HTTP checks against the deployed app with a user session are not automated here. The screens were exercised against the same code running locally with the same workspace resources; the decision write path is exercised at the database level in 07_lakebase.md and the upload path in 09_orchestration.md.
