@@ -1,0 +1,328 @@
+{
+ "version": 2,
+ "config": {
+  "sample_questions": [
+   {
+    "id": "15b742592fd7d8e554096661bd771e74",
+    "question": [
+     "What is the charge-off rate by region for resolved loans?"
+    ]
+   },
+   {
+    "id": "29702f3eaad1066a8191c3bf5bd8df45",
+    "question": [
+     "How many pending loans are in each risk band and what is the total approved amount per band?"
+    ]
+   },
+   {
+    "id": "a9cb698994ab66616b614debd26285ba",
+    "question": [
+     "What is the overall charge-off rate for resolved franchise loans?"
+    ]
+   },
+   {
+    "id": "e72d294ee5dd870141c994584fc6f5ff",
+    "question": [
+     "Which brands have a High FDD risk tier, and what are the reasons?"
+    ]
+   },
+   {
+    "id": "fda8221bf72555dd637d99c69c38b181",
+    "question": [
+     "Which 10 brands with at least 30 resolved loans have the highest charge-off rate?"
+    ]
+   }
+  ]
+ },
+ "data_sources": {
+  "tables": [
+   {
+    "identifier": "lendy_catalog.main.gold_franchise_risk_profile",
+    "column_configs": [
+     {
+      "column_name": "brand_name",
+      "enable_entity_matching": true,
+      "synonyms": [
+       "franchise",
+       "franchisor",
+       "brand"
+      ]
+     },
+     {
+      "column_name": "chargeoff_rate",
+      "description": [
+       "Charged-off loans divided by resolved loans for the brand"
+      ],
+      "synonyms": [
+       "default rate",
+       "loss rate"
+      ]
+     },
+     {
+      "column_name": "extract_model",
+      "exclude": true
+     },
+     {
+      "column_name": "fdd_file_name",
+      "exclude": true
+     },
+     {
+      "column_name": "fdd_risk_tier",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     },
+     {
+      "column_name": "outlet_exit_rate",
+      "description": [
+       "Share of franchised outlets that were terminated, not renewed, reacquired or ceased operating in the FDD's latest year"
+      ],
+      "synonyms": [
+       "outlet turnover",
+       "closure rate"
+      ]
+     },
+     {
+      "column_name": "prompt_version",
+      "exclude": true
+     }
+    ]
+   },
+   {
+    "identifier": "lendy_catalog.main.gold_loan_scores",
+    "column_configs": [
+     {
+      "column_name": "brand_name",
+      "enable_entity_matching": true,
+      "synonyms": [
+       "franchise",
+       "brand"
+      ]
+     },
+     {
+      "column_name": "data_split",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     },
+     {
+      "column_name": "default_probability",
+      "synonyms": [
+       "PD",
+       "score",
+       "probability of default"
+      ]
+     },
+     {
+      "column_name": "loan_id",
+      "exclude": true
+     },
+     {
+      "column_name": "loan_status",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     },
+     {
+      "column_name": "region",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     },
+     {
+      "column_name": "risk_band",
+      "enable_format_assistance": true,
+      "enable_entity_matching": true
+     }
+    ]
+   },
+   {
+    "identifier": "lendy_catalog.main.gold_portfolio_summary"
+   }
+  ]
+ },
+ "instructions": {
+  "text_instructions": [
+   {
+    "id": "665043fba89d3d3df892c5ea7b6e39d1",
+    "content": [
+     "Purpose: answer questions from the Chief Risk Officer and the Head of Credit about Lendy's franchise loan book, the default model and franchise brand risk. Data is public SBA 7(a) franchise loans and facts extracted from Franchise Disclosure Documents (FDDs).",
+     "Charge-off rate = charged-off loans / resolved loans, where resolved = paid in full (PIF) or charged off (CHGOFF). In gold_loan_scores use SUM(charged_off) / COUNT(charged_off) and filter charged_off IS NOT NULL. Never divide by all loans.",
+     "Pending loans = loan_status 'COMMIT' (approved, not yet disbursed). These are the underwriting queue. Open loans with withheld status are 'EXEMPT'.",
+     "Risk band (High, Medium, Low) comes from the default model's default_probability. FDD risk tier (High, Medium, Low, 'No FDD on file') comes from the brand's disclosure document. They are different things; say which one you used.",
+     "For brand-level questions use gold_franchise_risk_profile (one row per brand). For loan-level questions use gold_loan_scores (one row per loan). For totals by year, region or industry use gold_portfolio_summary.",
+     "Amounts are US dollars. Rates are fractions between 0 and 1; show them as percentages in the answer text.",
+     "Model performance may only be judged on data_split = 'test'. Do not describe charge-off rates on training rows as model accuracy.",
+     "Do not give lending advice on an individual loan beyond the stored reasons (reason_1 to reason_3 and fdd_risk_reasons). If asked for borrower identity, say it is not held in this dataset."
+    ]
+   }
+  ],
+  "example_question_sqls": [
+   {
+    "id": "2e0103687415f86a4542e657332f8871",
+    "question": [
+     "How many pending loans are in each risk band and what is the total approved amount per band?"
+    ],
+    "sql": [
+     "SELECT risk_band, COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' GROUP BY risk_band ORDER BY risk_band"
+    ]
+   },
+   {
+    "id": "7a1876f593afe6e722edd8ff0895184f",
+    "question": [
+     "What is the overall charge-off rate for resolved franchise loans?"
+    ],
+    "sql": [
+     "SELECT ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL"
+    ]
+   },
+   {
+    "id": "b70cc19508531a3c62f77b7539cc8672",
+    "question": [
+     "What is the charge-off rate by region for resolved loans?"
+    ],
+    "sql": [
+     "SELECT region, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL GROUP BY region ORDER BY region"
+    ]
+   },
+   {
+    "id": "ceaeecffe63df452aff52ba6d258ed50",
+    "question": [
+     "Which 10 brands with at least 30 resolved loans have the highest charge-off rate?"
+    ],
+    "sql": [
+     "SELECT brand_name, resolved_loans, charged_off_loans, chargeoff_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE resolved_loans >= 30 ORDER BY chargeoff_rate DESC, brand_name LIMIT 10"
+    ]
+   }
+  ],
+  "join_specs": [
+   {
+    "id": "7c56375e49009a9d6677289ad7c5a9c3",
+    "left": {
+     "identifier": "lendy_catalog.main.gold_loan_scores",
+     "alias": "gold_loan_scores"
+    },
+    "right": {
+     "identifier": "lendy_catalog.main.gold_franchise_risk_profile",
+     "alias": "gold_franchise_risk_profile"
+    },
+    "sql": [
+     "`gold_loan_scores`.`brand_name` = `gold_franchise_risk_profile`.`brand_name`",
+     "--rt=FROM_RELATIONSHIP_TYPE_MANY_TO_ONE--"
+    ]
+   }
+  ]
+ },
+ "benchmarks": {
+  "questions": [
+   {
+    "id": "335c55f14643b99d405b4201757bbc51",
+    "question": [
+     "What is the charge-off rate by region for resolved loans?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT region, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL GROUP BY region ORDER BY region"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "458bc12804e330ca90a50750da752b95",
+    "question": [
+     "How many pending loans are for brands with a High FDD risk tier, and what is their total approved amount?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' AND fdd_risk_tier = 'High'"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "4946e3ba08afcf3223903c55915d2ec8",
+    "question": [
+     "Which 10 brands with at least 30 resolved loans have the highest charge-off rate?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT brand_name, resolved_loans, charged_off_loans, chargeoff_rate FROM lendy_catalog.main.gold_franchise_risk_profile WHERE resolved_loans >= 30 ORDER BY chargeoff_rate DESC, brand_name LIMIT 10"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "54452bc3469facd44d2a378bc77fd412",
+    "question": [
+     "Which brands have a High FDD risk tier, and what are the reasons?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT brand_name, fdd_risk_reasons FROM lendy_catalog.main.gold_franchise_risk_profile WHERE fdd_risk_tier = 'High' ORDER BY brand_name"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "b9243686549a1fa75226d787534956de",
+    "question": [
+     "What is the overall charge-off rate for resolved franchise loans?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE charged_off IS NOT NULL"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "d7afdcd2e5917aa967aacab2050a99e6",
+    "question": [
+     "In the test split, what is the charge-off rate for each risk band?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT risk_band, ROUND(SUM(charged_off) / COUNT(charged_off), 4) AS chargeoff_rate FROM lendy_catalog.main.gold_loan_scores WHERE data_split = 'test' GROUP BY risk_band ORDER BY risk_band"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "e8dab811d4757b9b19d0947c9cedc5e4",
+    "question": [
+     "What is the total charged-off amount by approval fiscal year?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT approval_fy, SUM(charged_off_amount) AS charged_off_amount FROM lendy_catalog.main.gold_portfolio_summary GROUP BY approval_fy ORDER BY approval_fy"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fc2eb17f6dc5fdf74ff962f13dbe9493",
+    "question": [
+     "How many pending loans are in each risk band and what is the total approved amount per band?"
+    ],
+    "answer": [
+     {
+      "format": "SQL",
+      "content": [
+       "SELECT risk_band, COUNT(*) AS pending_loans, ROUND(SUM(gross_approval), 0) AS approved_amount FROM lendy_catalog.main.gold_loan_scores WHERE loan_status = 'COMMIT' GROUP BY risk_band ORDER BY risk_band"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
