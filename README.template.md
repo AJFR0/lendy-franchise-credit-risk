@@ -44,7 +44,7 @@ Raw files land in a Unity Catalog volume. A Lakeflow pipeline cleans and reconci
 | Unity Catalog | Entitlements table, row filter, column masks, tags, lineage; the app's own identity sees zero loans | `src/governance/` |
 | Lakebase | Queue upserted from gold; human-owned columns preserved; history; decisions copied back to Delta | `src/serve/` |
 | Genie Agent | Five governed gold tables, instructions, example SQL, eleven benchmarks | `src/genie/` |
-| Databricks App | Portfolio, underwriting queue, franchise registry with FDD upload, Ask Genie; governed queries run as the signed-in user | `src/app/` |
+| Databricks App | Portfolio, underwriting queue, franchise registry with FDD upload and a filing page (filed PDF, parsed tables, both readers), Ask Genie; governed queries run as the signed-in user | `src/app/` |
 
 ## Decisions and trade-offs
 

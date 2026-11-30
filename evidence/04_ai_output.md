@@ -1,6 +1,6 @@
 # AI output samples
 
-Generated 2026-11-29 21:16 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-30 01:40 UTC by tools/generate_evidence.py from the live workspace.
 
 Real output of every AI step: ai_parse_document on a PDF, ai_extract with confidence and citations, the second reader, and the default model's probabilities with reasons.
 
@@ -38,34 +38,34 @@ ITEM 20 OUTLETS AND FRANCHISEE INFORMATION All year-end numbers appearing in the
 - Franchised outlets, 2024: start 459, opened 20, terminations 3, non-renewals 0, reacquired 0, ceased other 99, end 377 → 22.2% left the system
 - Initial investment $210105 to $328589; franchise fee $20000; royalty 6.0%; Item 19 figures provided: false; litigation matters: 6
 - Quoted from Item 20: "Totals (U.S. and International) 2024 459 20 3 0 0 99 377"
-### Edible Arrangements (PDF, ai_parse_document)
-- Franchisor on the cover: Edible Arrangements, LLC; issued 2025; status **ACCEPTED_AFTER_RECHECK**; lowest confidence on outlet counts 1.0
-- Franchised outlets, 2024: start 791, opened 2, terminations 91, non-renewals 22, reacquired 0, ceased other 0, end 680 → 14.3% left the system
-- Initial investment $213500 to $587000; franchise fee $30000; royalty 5.0%; Item 19 figures provided: true; litigation matters: 3
-- Quoted from Item 20: "Totals 2024 791 2 91 22 0 0 680"
-### The Grounds Guys (PDF, ai_parse_document)
-- Franchisor on the cover: THE GROUNDS GUYS SPV LLC; issued 2025; status **AUTO_ACCEPTED**; lowest confidence on outlet counts 1.0
-- Franchised outlets, 2024: start 225, opened 31, terminations 21, non-renewals 3, reacquired 0, ceased other 4, end 228 → 12.4% left the system
-- Initial investment $74570 to $224770; franchise fee $35000; royalty 5.5%; Item 19 figures provided: true; litigation matters: 4
-- Quoted from Item 20: "Totals 2024 225 31 21 3 0 4 228"
-### Window Genie (PDF, ai_parse_document)
-- Franchisor on the cover: WINDOW GENIE SPV LLC; issued 2025; status **AUTO_ACCEPTED**; lowest confidence on outlet counts 0.98
-- Franchised outlets, 2024: start 106, opened 8, terminations 6, non-renewals 1, reacquired 0, ceased other 4, end 103 → 10.4% left the system
-- Initial investment $125600 to $300000; franchise fee $40000; royalty None%; Item 19 figures provided: true; litigation matters: 4
-- Quoted from Item 20: "TOTALS 2024 106 8 6 1 0 4 103"
+### Crispy Cones (PDF, ai_parse_document)
+- Franchisor on the cover: Crispy Cones Franchising, LLC; issued 2026; status **ACCEPTED_AFTER_RECHECK**; lowest confidence on outlet counts 0.3
+- Franchised outlets, 2025: start 5, opened 14, terminations 1, non-renewals 0, reacquired 0, ceased other 0, end 18 → 20.0% left the system
+- Initial investment $373650 to $581900; franchise fee $35000; royalty 5.0%; Item 19 figures provided: true; litigation matters: 0
+- Quoted from Item 20: "Totals 2025 5 14 1 0 0 0 18"
+### Cabinet IQ (PDF, ai_parse_document)
+- Franchisor on the cover: Cabinet IQ Franchising, LLC; issued 2026; status **AUTO_ACCEPTED**; lowest confidence on outlet counts 1.0
+- Franchised outlets, 2025: start 21, opened 36, terminations 1, non-renewals 0, reacquired 0, ceased other 3, end 53 → 19.1% left the system
+- Initial investment $308350 to $482750; franchise fee $59500; royalty 6.0%; Item 19 figures provided: true; litigation matters: 0
+- Quoted from Item 20: "2025 | 21 | 36 | 1 | 0 | 0 | 0 | 3 | 53"
+### Voda Cleaning & Restoration (PDF, ai_parse_document)
+- Franchisor on the cover: FPB DNA CLEANING AND RESTORATION LLC; issued 2026; status **AUTO_ACCEPTED**; lowest confidence on outlet counts 1.0
+- Franchised outlets, 2025: start 58, opened 57, terminations 1, non-renewals 0, reacquired 0, ceased other 9, end 105 → 17.2% left the system
+- Initial investment $206659 to $376873; franchise fee $59500; royalty 7.0%; Item 19 figures provided: true; litigation matters: 0
+- Quoted from Item 20: "Total | 2025 | 58 | 57 | 1 | 0 | 0 | 9 | 105"
 
 ## 4. Second reading for a filing that failed a check (silver_fdd_second_reading)
 | brand_name | why | second_reader_model | second_reading |
 |---|---|---|---|
 | Subway | first reading does not add up or has low confidence; reading by databricks-claude-sonnet-4-5 adds up and is us | databricks-claude-sonnet-4-5 | {"reacquired":139,"outlets_end":19502,"non_renewals":30,"item20_year":2024,"ceased_other":881,"evidence":"TOTAL\t2024\t20,133\t435\t4\t30\t139\t881\t19,502","outlets_star |
-| Smoothie King | readers agree on start, opened and end but split the exits differently; reading by databricks-claude-sonnet-4- | databricks-claude-sonnet-4-5 | {"reacquired":0,"outlets_end":1048,"non_renewals":0,"item20_year":2022,"ceased_other":20,"evidence":"TOTAL\t2022\t995\t76\t3\t0\t0\t20\t1048","outlets_start":995,"outlets |
+| Domino's Pizza | first reading does not add up or has low confidence; reading by databricks-claude-sonnet-4-5 adds up and is us | databricks-claude-sonnet-4-5 | {"reacquired":2,"outlets_end":6948,"non_renewals":2,"item20_year":2025,"ceased_other":4,"evidence":"Totals\t2025\t6751\t214\t9\t2\t2\t4\t6948","outlets_start":6751,"outle |
 
 ## 5. Default model output for pending loans (verbatim from gold_loan_scores, top of the queue)
 | brand_name | st | amount | pd_pct | risk_band | reason_1 | reason_2 | fdd_risk_tier |
 |---|---|---|---|---|---|---|---|
-| Subway | IN | 295000 | 40.3 | High | Interest rate 7.75% | Brand lending history: 1629 earlier loans | Medium |
-| Bark Mane | WI | 150000 | 33.5 | High | Loan amount $150,000 | Brand lending history: 1 earlier loans | No FDD on file |
-| Made In The Shade | NC | 150000 | 32.5 | High | Loan amount $150,000 | Business age: Startup, Loan Funds will Open Business | No FDD on file |
-| Premier Rentalpurchase | WV | 150000 | 31.8 | High | Brand's prior charge-off rate 25.6% (portfolio 8.8%) | Business age: not recorded | No FDD on file |
-| Fastsigns | SC | 491000 | 31.4 | High | Industry sector: 33 | Loan amount $491,000 | No FDD on file |
+| Subway | IN | 295000 | 41.1 | High | Interest rate 7.75% | Brand lending history: 1629 earlier loans | Medium |
+| Anytime Fitness | NC | 700000 | 36.1 | High | Brand lending history: 991 earlier loans | Business age: not recorded | Medium |
+| Shredder Indoor Ski And Snowboard School | MN | 250000 | 34.0 | High | Interest rate 7.75% | Brand's prior charge-off rate 19.2% (portfolio 8.8%) | No FDD on file |
+| Image360 | MN | 747200 | 33.5 | High | Brand's prior charge-off rate 19.4% (portfolio 8.8%) | Industry sector: 33 | No FDD on file |
+| Subway | CT | 550000 | 33.2 | High | Interest rate 7.75% | Brand lending history: 1628 earlier loans | Medium |
 

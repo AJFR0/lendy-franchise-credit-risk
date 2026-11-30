@@ -1,6 +1,6 @@
 # Raw data inventory
 
-Generated 2026-11-29 21:00 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-30 01:39 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the journey starts from raw public files in a Unity Catalog volume, and lists the real data problems the build has to handle.
 
@@ -16,9 +16,9 @@ Proves the journey starts from raw public files in a Unity Catalog volume, and l
 |---|---|---|
 | loans/ | 2 | SBA loan CSVs |
 | control/ | 1 | control totals for the loan files |
-| fdd_pdf/ | 28 | FDD filings as PDF |
+| fdd_pdf/ | 113 | FDD filings as PDF |
 | fdd/ | 28 | FDD filings as text |
-| fdd_manifest/ | 6 | catalogue rows: which brand each filing is filed under |
+| fdd_manifest/ | 8 | catalogue rows: which brand each filing is filed under |
 
 Rows landed per loan file (bronze_loans):
 | file | rows |
@@ -29,7 +29,7 @@ Rows landed per loan file (bronze_loans):
 FDD filings catalogued, by source (bronze_fdd_manifest):
 | source | filings |
 |---|---|
-| Minnesota CARDS registry | 26 |
+| Minnesota CARDS registry | 111 |
 | Minnesota.zip | 21 |
 | Illinois.zip | 7 |
 | Uploaded in the credit desk | 2 |

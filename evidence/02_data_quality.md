@@ -1,6 +1,6 @@
 # Data quality and completeness
 
-Generated 2026-11-29 23:41 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-30 01:39 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the load is reconciled to source control totals, bad records are kept with a reason, and FDD filings that fail a check are held out of gold.
 
@@ -23,14 +23,15 @@ Warn-level checks on clean loans: | missing_industry_code | implausible_rate | c
 ## FDD filings: parsed, and was each Item found?
 | source_format | filings | pages_parsed | tables_found | parse_errors | item5 | item6 | item7 | item19 | item20 |
 |---|---|---|---|---|---|---|---|---|---|
-| pdf | 28 | 3640 | 1887 | 0 | 27 | 28 | 28 | 28 | 28 |
+| pdf | 113 | 14690 | 7609 | 3 | 111 | 111 | 110 | 110 | 110 |
 | text | 28 |  |  | 0 | 28 | 28 | 28 | 28 | 28 |
 
 ## What happened to each catalogued filing (silver_franchise_registry.review_status)
 | source_format | review_status | filings |
 |---|---|---|
-| pdf | ACCEPTED_AFTER_RECHECK | 4 |
-| pdf | AUTO_ACCEPTED | 24 |
+| pdf | ACCEPTED_AFTER_RECHECK | 16 |
+| pdf | AUTO_ACCEPTED | 87 |
+| pdf | NEEDS_REVIEW | 10 |
 | text | ACCEPTED_AFTER_RECHECK | 11 |
 | text | AUTO_ACCEPTED | 13 |
 | text | HELD_BACK | 2 |
@@ -38,16 +39,18 @@ Warn-level checks on clean loans: | missing_industry_code | implausible_rate | c
 
 Two independent readers read Item 20 of every filing: `ai_extract` and a frontier model from another family. AUTO_ACCEPTED = both agree on every outlet count and the counts add up. ACCEPTED_AFTER_RECHECK = they differ and the reading that adds up is used, or they agree on the totals and differ only in how exits are split. NEEDS_REVIEW = no reading can be trusted. HELD_BACK = the document does not belong to the catalogued brand. Only accepted filings reach gold.
 
-Filings that need a person:
+Filings that need a person (14 in all; up to 6 listed):
 | catalogued_as | fmt | review_status | why |
 |---|---|---|---|
-| Orangetheory Fitness | text | HELD_BACK | document names Christian Brothers Automotive Corporation, catalogued as Orangetheory Fitness; first reading does not add up or has low confidence; rea |
+| Orangetheory Fitness | text | HELD_BACK | document names Christian Brothers Automotive Corporation, catalogued as Orangetheory Fitness; first reading does not add |
 | Servpro | text | HELD_BACK | document names Prime I.V. Hydration & Wellness, Inc., catalogued as Servpro; two readers agree and the counts add up |
+| Culver's | pdf | NEEDS_REVIEW | neither reading adds up |
 | Domino's Pizza | text | NEEDS_REVIEW | neither reading adds up |
 | Firehouse Subs | text | NEEDS_REVIEW | neither reading adds up |
+| JETSET Pilates | pdf | NEEDS_REVIEW | neither reading adds up |
 
 ## Franchise names on the loan tape mapped to brands
 | raw_names | brands | names_mapped_to_a_catalogued_brand |
 |---|---|---|
-| 6513 | 5717 | 118 |
+| 6513 | 5714 | 229 |
 

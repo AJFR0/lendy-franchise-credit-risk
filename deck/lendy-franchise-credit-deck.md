@@ -10,9 +10,9 @@
 ## The answer up front
 
 <div class="kpis">
-<div class="kpi hot"><div class="num">28.5%</div><div class="lbl">charge-off rate in the riskiest 10% of loans, against 12.5% for all test loans</div></div>
-<div class="kpi"><div class="num">$98.9M</div><div class="lbl">in 241 pending loans flagged High risk for review before disbursement</div></div>
-<div class="kpi"><div class="num">52 of 56</div><div class="lbl">disclosure filings read by two AI models and accepted; the rest go to a person</div></div>
+<div class="kpi hot"><div class="num">26.6%</div><div class="lbl">charge-off rate in the riskiest 10% of loans, against 12.5% for all test loans</div></div>
+<div class="kpi"><div class="num">$146.3M</div><div class="lbl">in 320 pending loans flagged High risk for review before disbursement</div></div>
+<div class="kpi"><div class="num">127</div><div class="lbl">of 141 disclosure filings read by two AI models and accepted; the rest go to a person</div></div>
 <div class="kpi"><div class="num">100%</div><div class="lbl">of scored loans carry three written reasons; every decision writes a history entry</div></div>
 </div>
 
@@ -100,7 +100,7 @@
 <div class="col"><div class="card">
 <h3>Chief Risk Officer</h3>
 <ul>
-<li><strong>Lower franchise charge-offs:</strong> the flagged tenth of loans charged off at 28.5% against 12.5%.</li>
+<li><strong>Lower franchise charge-offs:</strong> the flagged tenth of loans charged off at 26.6% against 12.5%.</li>
 <li><strong>Defensible decisions:</strong> reasons and history on every scored loan.</li>
 <li><strong>Controlled access:</strong> regional officers see their region; borrower location is masked for those who do not need it.</li>
 <li><strong>A model the committee can question:</strong> tested on later years, against a simple baseline, with its limits written down.</li>
@@ -110,7 +110,7 @@
 <h3>Head of Credit</h3>
 <ul>
 <li><strong>Brand diligence in minutes:</strong> disclosure facts are ready when the application arrives.</li>
-<li><strong>A ranked queue:</strong> 241 High-risk pending loans first; 2,146 Low-risk loans do not slow the team.</li>
+<li><strong>A ranked queue:</strong> 320 High-risk pending loans first; 2,040 Low-risk loans do not slow the team.</li>
 <li><strong>Evidence on the screen:</strong> each brand fact shows the row it came from.</li>
 <li><strong>Officers stay in charge:</strong> the model ranks and explains; a person decides and the decision is kept.</li>
 </ul>
@@ -123,12 +123,12 @@
 
 | Value driver | From the test | Assumption (replace with Lendy's) | Illustrative annual value |
 |---|---|---|---|
-| Avoided charge-offs | The flagged 10% of loans held 17.1% of charged-off dollars | $20M a year in franchise charge-offs; half of flagged loans declined or restructured | about **$1.7M**, before income given up on flagged loans that would have repaid |
-| Analyst time | 56 filings read and checked in one run | 400 brand reviews a year; 3 hours down to 15 minutes each | about **1,100 hours** |
+| Avoided charge-offs | The flagged 10% of loans held 16.2% of charged-off dollars | $20M a year in franchise charge-offs; half of flagged loans declined or restructured | about **$1.6M**, before income given up on flagged loans that would have repaid |
+| Analyst time | 141 filings read and checked in one run | 400 brand reviews a year; 3 hours down to 15 minutes each | about **1,100 hours** |
 | Time to decision | Brand facts available on arrival | 10 business days down to 5 | Fewer deals lost to faster lenders |
 | Exam readiness | Reasons and history stored for every decision | From a minority of declines documented today | All scored decisions |
 
-<p class="note">Measured numbers come from public data. Dollar and hour figures are illustrative until the pilot measures them on Lendy's book. The model's lift over brand history alone is modest on public data (17.1% vs 15.4%): public files carry few borrower fields, and the pilot adds Lendy's.</p>
+<p class="note">Measured numbers come from public data. Dollar and hour figures are illustrative until the pilot measures them on Lendy's book. The model's lift over brand history alone is modest on public data (16.2% vs 15.5%): public files carry few borrower fields, and the pilot adds Lendy's.</p>
 
 ---
 
@@ -138,9 +138,9 @@
 
 <div class="tiles guard">
 <div class="tile"><div class="ico ico-filter"></div><div class="k">1 · The data</div><div class="t">Bad records are set aside</div><div class="d">A loan row that breaks a rule is kept apart with the reason. It never reaches a score.</div><div class="s"><strong>10</strong> of 95,987 rows set aside: 7 with no loan term, 3 charged off with no date.</div></div>
-<div class="tile"><div class="ico hot ico-git-merge"></div><div class="k">2 · The reading</div><div class="t">Two AI readers must agree</div><div class="d">Two different AI models read each filing. A fact stands when they agree, or when a second reading adds up.</div><div class="s"><strong>37</strong> filings agreed outright. <strong>15</strong> were settled by the second reading.</div></div>
-<div class="tile"><div class="ico hot ico-scale"></div><div class="k">3 · The check</div><div class="t">An independent judge scores every run</div><div class="d">A third model, from a different family, checks each extracted fact against the source document.</div><div class="s">Outlet counts matched the source in <strong>49 of 54</strong> filings.</div></div>
-<div class="tile"><div class="ico ico-user-check"></div><div class="k">4 · The decision</div><div class="t">A person makes the call</div><div class="d">What the checks cannot settle goes to a review queue. An officer makes and records every credit decision.</div><div class="s"><strong>4</strong> of 56 filings went to a person. The AI never approves or declines.</div></div>
+<div class="tile"><div class="ico hot ico-git-merge"></div><div class="k">2 · The reading</div><div class="t">Two AI readers must agree</div><div class="d">Two different AI models read each filing. A fact stands when they agree, or when a second reading adds up.</div><div class="s"><strong>100</strong> filings agreed outright. <strong>27</strong> were settled by the second reading.</div></div>
+<div class="tile"><div class="ico hot ico-scale"></div><div class="k">3 · The check</div><div class="t">An independent judge scores every run</div><div class="d">A third model, from a different family, checks each extracted fact against the source document.</div><div class="s">Outlet counts matched the source in <strong>125 of 136</strong> filings.</div></div>
+<div class="tile"><div class="ico ico-user-check"></div><div class="k">4 · The decision</div><div class="t">A person makes the call</div><div class="d">What the checks cannot settle goes to a review queue. An officer makes and records every credit decision.</div><div class="s"><strong>14</strong> of 141 filings went to a person. The AI never approves or declines.</div></div>
 </div>
 
 <p class="note">Still to do, and part of the pilot: officers check a sample of extracted facts on Lendy's own brands, and fair-lending testing.</p>
@@ -151,7 +151,7 @@
 
 <div class="tiles tight">
 <div class="tile"><div class="ico ico-workflow"></div><div class="k">Ingest</div><div class="t">Lakeflow pipelines</div><div class="d">Auto Loader from a governed volume. Quality rules, a quarantine table, totals reconciled to the source.</div></div>
-<div class="tile"><div class="ico hot ico-scan-text"></div><div class="k">Document AI</div><div class="t">ai_parse_document · ai_extract</div><div class="d">28 filed PDFs, 3,640 pages, 1,887 tables. Confidence and citations, plus a second reader from another model family.</div></div>
+<div class="tile"><div class="ico hot ico-scan-text"></div><div class="k">Document AI</div><div class="t">ai_parse_document · ai_extract</div><div class="d">113 filed PDFs, 14,690 pages, 7,609 tables. Confidence and citations, plus a second reader from another model family.</div></div>
 <div class="tile"><div class="ico hot ico-brain"></div><div class="k">Model</div><div class="t">MLflow · Unity Catalog</div><div class="d">A gradient-boosted model, tracked, registered and versioned. Batch scored, three reasons per loan, LLM judges on every run.</div></div>
 <div class="tile"><div class="ico ico-shield-check"></div><div class="k">Governance</div><div class="t">Unity Catalog</div><div class="d">Row filter and column masks driven by an entitlements table. Lineage and tags. The app's own identity sees zero loans.</div></div>
 </div>

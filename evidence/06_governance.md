@@ -1,6 +1,6 @@
 # Unity Catalog governance
 
-Generated 2026-11-29 21:02 UTC by tools/generate_evidence.py from the live workspace.
+Generated 2026-11-30 01:41 UTC by tools/generate_evidence.py from the live workspace.
 
 Proves the same query returns different rows and masked values per persona, and states which identity and which control applies on every surface.
 
@@ -35,7 +35,7 @@ Definitions: `src/governance/governance.sql` (job task `apply_governance`). Acce
 | Genie Agent | The signed-in user | Unity Catalog row filter and masks |
 | App build and its own identity | App service principal: USE CATALOG, USE SCHEMA, SELECT on the tables its queries describe, no entitlements row | Row filter returns it zero loans |
 | Underwriting queue (Lakebase) | App service principal: USAGE on the schema, SELECT/UPDATE on `queue`, SELECT/INSERT on `queue_history` | Postgres grants; the user's email is written to the history |
-| FDD upload | App service principal with WRITE VOLUME on the landing volume; the app's file policy allows upload only | Unity Catalog volume grant plus app policy |
+| FDD upload and view | App service principal with READ and WRITE VOLUME on the landing volume; the app's file policy allows its own upload route and the download of one filed PDF by name | Unity Catalog volume grants plus app policy |
 
 ## Tags
 | column_name | tag_name | tag_value |

@@ -26,3 +26,88 @@ Five_Star_Painting_2025.pdf,Five Star Painting,FIVE STAR PAINTING,FIVE STAR PAIN
 Kiddie_Academy_2025.pdf,Kiddie Academy,KIDDIE ACADEMY,KIDDIE ACADEMY,Minnesota CARDS registry
 Great_Clips_2025.pdf,Great Clips,GREAT CLIPS,GREAT CLIPS,Minnesota CARDS registry
 Planet_Fitness_2025.pdf,Planet Fitness,PLANET FITNESS,PLANET FITNESS,Minnesota CARDS registry
+Firehouse_Subs_2026.pdf,Firehouse Subs,FIREHOUSE,FIREHOUSE,Minnesota CARDS registry
+College_Hunks_Hauling_Junk_2026.pdf,College Hunks Hauling Junk,"^(?:COLLEGE HUNKS HAULING JUNK, COLLEGE HUNKS MOVING, COLLEGE HUNKS HAULING JUNK & MOVING)$","COLLEGE.{0,3}HUNKS",Minnesota CARDS registry
+Alloy_Personal_Training_2026.pdf,Alloy Personal Training,^(?:ALLOY PERSONAL TRANING)$,"ALLOY.{0,3}PERSONAL",Minnesota CARDS registry
+Woof_Gang_Bakery_2026.pdf,Woof Gang Bakery,^(?:WOOF GANG BAKERY AND GROOMING)$,"WOOF.{0,3}GANG",Minnesota CARDS registry
+Scenthound_2026.pdf,Scenthound,^(?:SCENTHOUND)$,SCENTHOUND,Minnesota CARDS registry
+The_Goddard_School_2026.pdf,The Goddard School,^(?:THE GODDARD SCHOOL)$,"GODDARD.{0,3}SCHOOL",Minnesota CARDS registry
+Teriyaki_Madness_2026.pdf,Teriyaki Madness,^(?:TERIYAKI MADNESS)$,"TERIYAKI.{0,3}MADNESS",Minnesota CARDS registry
+Dominos_Pizza_2026.pdf,Domino's Pizza,DOMINO,DOMINO,Minnesota CARDS registry
+Paris_Baguette_2026.pdf,Paris Baguette,^(?:PARIS BAGUETTE)$,"PARIS.{0,3}BAGUETTE",Minnesota CARDS registry
+GameDay_Mens_Health_2026.pdf,GameDay Men's Health,^(?:GAMEDAY MEN.S HEALTH/GAMEDAY)$,"GAMEDAY.{0,3}MEN.?S",Minnesota CARDS registry
+JETSET_Pilates_2026.pdf,JETSET Pilates,^(?:JETSET PILATES)$,JETSET,Minnesota CARDS registry
+Ace_Hardware_2025.pdf,Ace Hardware,^(?:ACE HARDWARE)$,"ACE.{0,3}HARDWARE",Minnesota CARDS registry
+The_Little_Gym_2026.pdf,The Little Gym,^(?:THE LITTLE GYM)$,"LITTLE.{0,3}GYM",Minnesota CARDS registry
+FirstLight_HomeCare_2025.pdf,FirstLight HomeCare,^(?:FIRSTLIGHT HOMECARE)$,"FIRSTLIGHT.{0,3}HOMECARE",Minnesota CARDS registry
+Brightstar_Care_2026.pdf,BrightStar Care,^(?:BRIGHTSTAR CARE)$,"BRIGHTSTAR.{0,3}CARE",Minnesota CARDS registry
+D1_Sports_Training_2026.pdf,D1 Training,^(?:D1 TRAINING)$,"D1.{0,3}(SPORTS|TRAINING)",Minnesota CARDS registry
+Primrose_Schools_2026.pdf,Primrose Schools,^(?:PRIMROSE SCHOOLS)$,"PRIMROSE.{0,3}SCHOOLS",Minnesota CARDS registry
+Best_Western_2026.pdf,Best Western,^(?:BEST WESTERN - BEST WESTERN PLUS - BEST WESTERN PREMIER- EXECUTIVE RESIDENCY BY BEST WESTERN- @HOME BY BEST WESTERN - GLO - AIDEN - MEMBERSHIP AGREEMENT)$,"BEST.{0,3}WESTERN",Minnesota CARDS registry
+X_Golf_2026.pdf,X-Golf,^(?:X-GOLF)$,"X.{0,3}GOLF",Minnesota CARDS registry
+Hummus_Republic_2025.pdf,Hummus Republic,^(?:HUMMUS REPUBLIC)$,"HUMMUS.{0,3}REPUBLIC",Minnesota CARDS registry
+Quality_Inn_2026.pdf,Quality Inn,"^(?:QUALITY INN, QUALITY INN & SUITES,)$","QUALITY.{0,3}INN|CHOICE",Minnesota CARDS registry
+Home_Instead_2026.pdf,Home Instead,^(?:HOME INSTEAD)$,"HOME.{0,3}INSTEAD",Minnesota CARDS registry
+Play_It_Again_Sports_2026.pdf,Play It Again Sports,^(?:PLAY IT AGAIN SPORTS)$,"PLAY.{0,3}IT.{0,3}AGAIN|WINMARK",Minnesota CARDS registry
+Cold_Stone_Creamery_2026.pdf,Cold Stone Creamery,^(?:COLD STONE CREAMERY)$,"COLD.{0,3}STONE|KAHALA",Minnesota CARDS registry
+Urban_Air_Adventure_Park_2026.pdf,Urban Air Adventure Park,^(?:URBAN AIR ADVENTURE PARK)$,"URBAN.{0,3}AIR|UATP",Minnesota CARDS registry
+Senior_Helpers_2026.pdf,Senior Helpers,^(?:SENIOR HELPERS)$,"SENIOR.{0,3}HELPERS",Minnesota CARDS registry
+Medi_Weightloss_2024.pdf,Medi-Weightloss,^(?:MEDI-WEIGHTLOSS)$,"MEDI.{0,3}WEIGHTLOSS",Minnesota CARDS registry
+Toastique_2026.pdf,Toastique,^(?:TOASTIQUE)$,TOASTIQUE,Minnesota CARDS registry
+Budget_Blinds_2026.pdf,Budget Blinds,^(?:BUDGET BLINDS)$,"BUDGET.{0,3}BLINDS",Minnesota CARDS registry
+Culvers_2026.pdf,Culver's,^(?:CULVER.S)$,CULVER.?S,Minnesota CARDS registry
+Waxing_The_City_2026.pdf,Waxing The City,^(?:WAXING THE CITY)$,"WAXING.{0,5}CITY",Minnesota CARDS registry
+British_Swim_School_2026.pdf,British Swim School,^(?:BRITISH SWIM SCHOOL)$,"BRITISH.{0,3}SWIM",Minnesota CARDS registry
+Crispy_Cones_2026.pdf,Crispy Cones,^(?:CRISPY CONES)$,"CRISPY.{0,3}CONES",Minnesota CARDS registry
+Cabinet_IQ_2026.pdf,Cabinet IQ,^(?:CABINET IQ)$,"CABINET.{0,3}IQ",Minnesota CARDS registry
+Nothing_Bundt_Cakes_2026.pdf,Nothing Bundt Cakes,^(?:NOTHING BUNDT CAKES)$,"NOTHING.{0,3}BUNDT",Minnesota CARDS registry
+Aussie_Pet_Mobile_2025.pdf,Aussie Pet Mobile,^(?:AUSSIE PET MOBILE)$,"AUSSIE.{0,3}PET",Minnesota CARDS registry
+Ellie_Mental_Health_2026.pdf,Ellie Mental Health,^(?:ELLIE MENTAL HEALTH)$,"ELLIE.{0,3}MENTAL",Minnesota CARDS registry
+Lightbridge_Academy_2024.pdf,Lightbridge Academy,^(?:LIGHTBRIDGE ACADEMY)$,"LIGHTBRIDGE.{0,3}ACADEMY",Minnesota CARDS registry
+The_Spectrum_Kids_Gym_We_Rock_The_Spectrum_2026.pdf,We Rock The Spectrum Kid's Gym,^(?:THE SPECTRUM KID.S GYMS)$,"SPECTRUM|WE.{0,3}ROCK",Minnesota CARDS registry
+Escapology_2026.pdf,Escapology,^(?:ESCAPOLOGY)$,ESCAPOLOGY,Minnesota CARDS registry
+Hounds_Town_USA_2026.pdf,Hounds Town USA,^(?:HOUNDS TOWN USA)$,"HOUNDS.{0,3}TOWN",Minnesota CARDS registry
+Club_Pilates_2026.pdf,Club Pilates,^(?:CLUB PILATES)$,"CLUB.{0,3}PILATES",Minnesota CARDS registry
+Little_Caesars_2026.pdf,Little Caesars,^(?:LITTLE CAESARS)$,"LITTLE.{0,3}CAESARS",Minnesota CARDS registry
+Meineke_2025.pdf,Meineke,^(?:MEINEKE CAR CARE CENTER)$,MEINEKE,Minnesota CARDS registry
+Hand_Stone_Massage_and_Facial_Spa_2026.pdf,Hand & Stone Massage and Facial Spa,^(?:HAND AND STONE MASSAGE AND FACIAL SPA)$,"HAND.{0,5}STONE",Minnesota CARDS registry
+Pirtek_2026.pdf,Pirtek,^(?:PIRTEK)$,PIRTEK,Minnesota CARDS registry
+Home_Helpers_Home_Care_2026.pdf,Home Helpers Home Care,^(?:HOME HELPERS HOME CARE)$,"HOME.{0,3}HELPERS",Minnesota CARDS registry
+Mr_Rooter_2026.pdf,Mr. Rooter,^(?:MR[.] ROOTER PLUMBING)$,"MR.{0,3}ROOTER",Minnesota CARDS registry
+KidStrong_2026.pdf,KidStrong,^(?:KIDSTRONG)$,KIDSTRONG,Minnesota CARDS registry
+Beem_Light_Sauna_2026.pdf,Beem Light Sauna,^(?:BEEM LIGHT SAUNA)$,"BEEM.{0,3}LIGHT",Minnesota CARDS registry
+Fantastic_Sams_2025.pdf,Fantastic Sams,^(?:FANTASTIC SAM.S|FANTASTIC SAMS)$,"FANTASTIC.{0,3}SAMS",Minnesota CARDS registry
+Mellow_Mushroom_2026.pdf,Mellow Mushroom,^(?:MELLOW MUSHROOM)$,"MELLOW.{0,3}MUSHROOM|HOMEGROWN",Minnesota CARDS registry
+Sky_Zone_2025.pdf,Sky Zone,^(?:SKYZONE)$,"SKY.{0,3}ZONE",Minnesota CARDS registry
+EmbroidMe_2016.pdf,EmbroidMe,^(?:EMBROIDME)$,EMBROIDME,Minnesota CARDS registry
+Bodybar_2026.pdf,Bodybar,^(?:BODYBAR PILATES)$,BODYBAR,Minnesota CARDS registry
+RestoPros_2026.pdf,RestoPros,^(?:RESTOPROS)$,RESTOPROS,Minnesota CARDS registry
+Pure_Green_2025.pdf,Pure Green,^(?:PURE GREEN)$,"PURE.{0,3}GREEN",Minnesota CARDS registry
+The_Yard_Gym_2026.pdf,The Yard Gym,^(?:THE YARD GYM)$,"YARD.{0,3}GYM",Minnesota CARDS registry
+Kilwins_2026.pdf,Kilwins Chocolates & Ice Cream,^(?:KILWINS CHOCOLATES AND ICE CREAM STORE)$,KILWIN,Minnesota CARDS registry
+The_Learning_Experience_2026.pdf,The Learning Experience,^(?:THE LEARNING EXPERIENCE)$,"LEARNING.{0,3}EXPERIENCE",Minnesota CARDS registry
+American_Family_Care_2026.pdf,American Family Care,^(?:AMERICAN FAMILY CARE)$,"AMERICAN.{0,3}FAMILY.{0,3}CARE|AFC",Minnesota CARDS registry
+Success_On_The_Spectrum_2026.pdf,Success On The Spectrum,^(?:SUCCESS ON THE SPECTRUM)$,"SUCCESS.{0,3}ON.{0,3}THE.{0,3}SPECTRUM",Minnesota CARDS registry
+Ritas_Italian_Ice_2026.pdf,Rita's Italian Ice,^(?:RITA.S ICE-CUSTARD-HAPPINESS)$,RITA.?S,Minnesota CARDS registry
+Sharkeys_Cuts_for_Kids_2026.pdf,Sharkey's Cuts for Kids,^(?:SHARKEY.S CUTS FOR KIDS)$,"SHARKEY.?S.{0,3}CUTS",Minnesota CARDS registry
+Perspire_Sauna_Studio_2026.pdf,Perspire Sauna Studio,^(?:PERSPIRE SAUNA STUDIO)$,PERSPIRE,Minnesota CARDS registry
+Comfort_Inn_2026.pdf,Comfort Inn & Suites,"^(?:COMFORT INN, COMFORT INN & SUITES & COMFORT SUITES)$","COMFORT.{0,3}INN|CHOICE",Minnesota CARDS registry
+The_Peach_Cobbler_Factory_2026.pdf,The Peach Cobbler Factory,^(?:THE PEACH COBBLER FACTORY)$,"PEACH.{0,3}COBBLER",Minnesota CARDS registry
+Degree_Wellness_2026.pdf,Degree Wellness,^(?:DEGREE WELLNESS)$,"DEGREE.{0,3}WELLNESS",Minnesota CARDS registry
+Pet_Supplies_Plus_2026.pdf,Pet Supplies Plus,^(?:PET SUPPLIES PLUS)$,"PET.{0,3}SUPPLIES",Minnesota CARDS registry
+iSmash_2026.pdf,iSmash,^(?:ISMASH)$,ISMASH,Minnesota CARDS registry
+Kids_United_2026.pdf,Kids United,^(?:KIDSUNITED)$,"KIDS.{0,3}UNITED",Minnesota CARDS registry
+Days_Inn_2025.pdf,Days Inn by Wyndham,^(?:DAYS INN / DAYS INN BY WYNDHAM)$,"DAYS.{0,3}INN",Minnesota CARDS registry
+Prime_IV_Hydration_Wellness_2026.pdf,Prime IV Hydration & Wellness,^(?:PRIME IV HYDRATION & WELLNESS)$,"PRIME.{0,3}I.?V",Minnesota CARDS registry
+Super_8_2025.pdf,Super 8 by Wyndham,^(?:SUPER 8 BY WYNDHAN / SUPER 8)$,"SUPER.{0,3}8",Minnesota CARDS registry
+Visiting_Angels_2026.pdf,Visiting Angels,^(?:VISITING ANGELS)$,"VISITING.{0,3}ANGELS",Minnesota CARDS registry
+Paul_Davis_Restoration_2026.pdf,Paul Davis Restoration,^(?:PAUL DAVIS RESTORATION)$,"PAUL.{0,3}DAVIS",Minnesota CARDS registry
+Groovy_Hues_2026.pdf,Groovy Hues,^(?:GROOVY HUES; GROOVY HUES PAINTING)$,"GROOVY.{0,3}HUES",Minnesota CARDS registry
+ISI_Elite_Training_2025.pdf,ISI Elite Training,^(?:ISI ELITE TRAINING)$,"ISI.{0,3}ELITE",Minnesota CARDS registry
+Stretch_Zone_2026.pdf,Stretch Zone,^(?:STRETCH ZONE)$,"STRETCH.{0,3}ZONE",Minnesota CARDS registry
+SweatHouz_2026.pdf,SweatHouz,"^(?:SWTHZ,  SWEATHOUZ)$",SWEATHOUZ|SWTHZ,Minnesota CARDS registry
+Bumble_Bee_Blinds_2026.pdf,Bumble Bee Blinds,^(?:BUMBLE BEE BLINDS)$,"BUMBLE.{0,3}BEE",Minnesota CARDS registry
+Voda_Cleaning_Restoration_2026.pdf,Voda Cleaning & Restoration,^(?:VODA CLEANING & RESTORATION)$,"VODA.{0,3}CLEANING",Minnesota CARDS registry
+Baymont_Inn_Suites_2025.pdf,Baymont Inn & Suites,^(?:BAYMONT BY WYNDHAM / BAYMONT INN & SUITES)$,"BAYMONT.{0,3}INN",Minnesota CARDS registry
+La_Quinta_Inn_Suites_2025.pdf,La Quinta Inn & Suites,^(?:LA QUINTA INN)$,"LA.{0,3}QUINTA",Minnesota CARDS registry
+Travelodge_2025.pdf,Travelodge,^(?:TRAVELODGE)$,TRAVELODGE,Minnesota CARDS registry

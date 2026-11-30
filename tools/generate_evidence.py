@@ -207,8 +207,8 @@ def f03():
     b = dict((r[0], r[1]) for r in sql(f"SELECT risk_band, round(100*sum(charged_off)/count(*),1) FROM {T}.gold_loan_scores WHERE data_split='test' GROUP BY 1")[1])
     HEAD.update(band_high=b.get('High'), band_medium=b.get('Medium'), band_low=b.get('Low'))
     pb = dict((r[0], r[1]) for r in sql(f"SELECT risk_band, count(*) FROM {T}.gold_loan_scores WHERE loan_status='COMMIT' GROUP BY 1")[1])
-    # demo loan, chosen by rule: the riskiest pending loan of a brand whose filed PDF puts it in the High disclosure tier
-    dm = one(f"SELECT s.brand_name, s.project_state, cast(s.gross_approval AS BIGINT), round(s.default_probability*100,1), s.risk_band, s.reason_1, s.reason_2, s.fdd_risk_reasons FROM {T}.gold_loan_scores s JOIN {T}.gold_franchise_risk_profile p USING (brand_name) WHERE s.loan_status='COMMIT' AND p.fdd_risk_tier='High' AND p.fdd_source_format='pdf' ORDER BY s.default_probability DESC, s.gross_approval DESC LIMIT 1")
+    # demo loan, chosen by rule: the riskiest pending loan approved in the last 12 months, for a brand whose filed PDF puts it in the High disclosure tier
+    dm = one(f"SELECT s.brand_name, s.project_state, cast(s.gross_approval AS BIGINT), round(s.default_probability*100,1), s.risk_band, s.reason_1, s.reason_2, s.fdd_risk_reasons FROM {T}.gold_loan_scores s JOIN {T}.gold_franchise_risk_profile p USING (brand_name) WHERE s.loan_status='COMMIT' AND p.fdd_risk_tier='High' AND p.fdd_source_format='pdf' AND s.approval_date >= add_months(current_date(), -12) ORDER BY s.default_probability DESC, s.gross_approval DESC LIMIT 1")
     HEAD.update(demo_brand=dm[0], demo_state=dm[1], demo_amount=dm[2], demo_pd=dm[3], demo_band=dm[4], demo_reason_1=dm[5], demo_reason_2=dm[6], demo_fdd_reasons=dm[7])
     HEAD.update(pending_low=pb.get('Low'), pending_medium=pb.get('Medium'))
     body = f"""## The franchise book (public SBA 7(a) franchise loans, FY2010-2026)
@@ -322,8 +322,8 @@ Is every accepted outlet count present in the Item 20 text the model was given?
 {cmp_}
 Reader comparison on the same text filings. `ai_query_only` is a snapshot of the earlier build (`eval_baseline_ai_query_extraction`).
 
-Judge history, one row per evaluation run (gold_extraction_eval_history):
-{q(f"SELECT date_format(evaluated_at, 'MM-dd HH:mm') AS run_at, pipeline_design, judge, passed, filings FROM {T}.gold_extraction_eval_history ORDER BY evaluated_at, judge")}
+Judge history, one row per evaluation run, filings passed per judge (gold_extraction_eval_history, times in UTC):
+{q(f"SELECT date_format(evaluated_at, 'MM-dd HH:mm') AS run_at, pipeline_design, max(filings) AS filings, max(CASE WHEN judge = 'counts_match_source' THEN passed END) AS counts_match_source, max(CASE WHEN judge = 'right_row_used' THEN passed END) AS right_row_used, max(CASE WHEN judge = 'nothing_invented' THEN passed END) AS nothing_invented FROM {T}.gold_extraction_eval_history GROUP BY 1, 2 ORDER BY 1")}
 
 ## Limits
 Public SBA data, resolved loans only. FDD facts are context, not model inputs. A human field-by-field check on a fixed sample (EVAL_PROTOCOL.md) and fair-lending testing are still to do.
@@ -434,7 +434,7 @@ def f08():
     HEAD.update(genie_ok=sum(r["verdict"].startswith("MATCH") for r in results), genie_n=len(results))
     body = "Genie Agent `Lendy franchise credit risk` over five governed gold tables (definition: `src/genie/space.json`, built by `tools/build_genie_space.py`). Each question was asked through the Genie Conversation API and its result compared with the result of the trusted SQL in `src/genie/questions.json`.\n\n" + genie_benchmark.render(results)
     if len(body) > 4700:  # keep the summary and the first worked examples; leave room in the evaluator's total budget
-        body = body[:3900] + "\n\n_(shortened to fit the evaluator's size budget; `python3 tools/genie_benchmark.py` prints every question with expected and actual results)_"
+        body = body[:3700] + "\n\n_(shortened to fit the evaluator's size budget; `python3 tools/genie_benchmark.py` prints every question with expected and actual results)_"
     write("08_genie.md", "Genie Agent benchmark", "Proves the Genie Agent answers the business questions correctly, checked against SQL we trust.", body)
 
 

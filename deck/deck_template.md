@@ -12,7 +12,7 @@
 <div class="kpis">
 <div class="kpi hot"><div class="num">[[top_rate_pct]]%</div><div class="lbl">charge-off rate in the riskiest 10% of loans, against [[test_rate_pct]]% for all test loans</div></div>
 <div class="kpi"><div class="num">$[[pending_high_musd]]M</div><div class="lbl">in [[pending_high]] pending loans flagged High risk for review before disbursement</div></div>
-<div class="kpi"><div class="num">[[fdd_accepted]] of [[fdd_total]]</div><div class="lbl">disclosure filings read by two AI models and accepted; the rest go to a person</div></div>
+<div class="kpi"><div class="num">[[fdd_accepted]]</div><div class="lbl">of [[fdd_total]] disclosure filings read by two AI models and accepted; the rest go to a person</div></div>
 <div class="kpi"><div class="num">100%</div><div class="lbl">of scored loans carry three written reasons; every decision writes a history entry</div></div>
 </div>
 
