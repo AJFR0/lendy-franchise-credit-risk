@@ -185,8 +185,8 @@ Warn-level checks on clean loans: {q(f"SELECT count_if(naics_code IS NULL OR nai
 
 Two independent readers read Item 20 of every filing: `ai_extract` and a frontier model from another family. AUTO_ACCEPTED = both agree on every outlet count and the counts add up. ACCEPTED_AFTER_RECHECK = they differ and the reading that adds up is used, or they agree on the totals and differ only in how exits are split. NEEDS_REVIEW = no reading can be trusted. HELD_BACK = the document does not belong to the catalogued brand. Only accepted filings reach gold.
 
-Filings that need a person:
-{q(f"SELECT brand_name AS catalogued_as, source_format AS fmt, review_status, left(review_reasons, 150) AS why FROM {T}.silver_franchise_registry WHERE review_status NOT IN {ACCEPTED} ORDER BY 3, 1")}
+Filings that need a person ({int(HEAD['fdd_review']) + int(HEAD['fdd_held'])} in all; up to 6 listed):
+{q(f"SELECT brand_name AS catalogued_as, source_format AS fmt, review_status, left(review_reasons, 120) AS why FROM {T}.silver_franchise_registry WHERE review_status NOT IN {ACCEPTED} ORDER BY 3, 1", limit=6)}
 
 ## Franchise names on the loan tape mapped to brands
 {q(f"SELECT count(*) AS raw_names, count(DISTINCT brand_name) AS brands, count_if(has_fdd_pattern) AS names_mapped_to_a_catalogued_brand FROM {T}.silver_brand_map")}
@@ -304,8 +304,8 @@ Risk bands on the held-out years:
 The judge is a different model family from both readers. Judges were not tuned to pass; failures are listed with the judge's reason.
 {q(f"SELECT judge, source_format, count(*) AS filings, count_if(passed) AS passed FROM {T}.gold_extraction_eval GROUP BY 1, 2 ORDER BY 1, 2")}
 
-Failures:
-{q(f"SELECT brand_name, source_format AS fmt, review_status, judge, left(rationale, 170) AS judge_reason FROM {T}.gold_extraction_eval WHERE NOT passed ORDER BY 1, 4", limit=8)}
+Failures (first 5 rows):
+{q(f"SELECT brand_name, source_format AS fmt, review_status, judge, left(rationale, 170) AS judge_reason FROM {T}.gold_extraction_eval WHERE NOT passed ORDER BY 1, 4", limit=5)}
 
 ## Automated checks on the extraction
 Is every accepted outlet count present in the Item 20 text the model was given?
@@ -368,7 +368,7 @@ Definitions: `src/governance/governance.sql` (job task `apply_governance`). Acce
 | Genie Agent | The signed-in user | Unity Catalog row filter and masks |
 | App build and its own identity | App service principal: USE CATALOG, USE SCHEMA, SELECT on the tables its queries describe, no entitlements row | Row filter returns it zero loans |
 | Underwriting queue (Lakebase) | App service principal: USAGE on the schema, SELECT/UPDATE on `queue`, SELECT/INSERT on `queue_history` | Postgres grants; the user's email is written to the history |
-| FDD upload | App service principal with WRITE VOLUME on the landing volume; the app's file policy allows upload only | Unity Catalog volume grant plus app policy |
+| FDD upload and view | App service principal with READ and WRITE VOLUME on the landing volume; the app's file policy allows its own upload route and the download of one filed PDF by name | Unity Catalog volume grants plus app policy |
 
 ## Tags
 {q(f"SELECT column_name, tag_name, tag_value FROM lendy_catalog.information_schema.column_tags WHERE schema_name='main' AND table_name='gold_loan_scores' ORDER BY 1")}
@@ -434,7 +434,7 @@ def f08():
     HEAD.update(genie_ok=sum(r["verdict"].startswith("MATCH") for r in results), genie_n=len(results))
     body = "Genie Agent `Lendy franchise credit risk` over five governed gold tables (definition: `src/genie/space.json`, built by `tools/build_genie_space.py`). Each question was asked through the Genie Conversation API and its result compared with the result of the trusted SQL in `src/genie/questions.json`.\n\n" + genie_benchmark.render(results)
     if len(body) > 4700:  # keep the summary and the first worked examples; leave room in the evaluator's total budget
-        body = body[:4700] + "\n\n_(shortened to fit the evaluator's size budget; `python3 tools/genie_benchmark.py` prints every question with expected and actual results)_"
+        body = body[:3900] + "\n\n_(shortened to fit the evaluator's size budget; `python3 tools/genie_benchmark.py` prints every question with expected and actual results)_"
     write("08_genie.md", "Genie Agent benchmark", "Proves the Genie Agent answers the business questions correctly, checked against SQL we trust.", body)
 
 
@@ -473,7 +473,7 @@ Trigger configured on the job: file arrival on `{(trig.get('file_arrival') or {}
 
 Filings added through the app's upload route (`POST /api/fdd/upload`, exercised against the app running locally with the same code and workspace resources) and their outcome:
 {q(f"SELECT m.file_name, m.expected_brand AS uploaded_as, t.pages_parsed, g.franchisor_name AS document_names, g.review_status, round(100*g.outlet_exit_rate,1) AS outlet_exit_pct FROM {T}.bronze_fdd_manifest m LEFT JOIN {T}.silver_fdd_text t USING (file_name) LEFT JOIN {T}.silver_franchise_registry g USING (file_name) WHERE m.source_archive = 'Uploaded in the credit desk' ORDER BY 1")}
-The same route refused a non-PDF body (HTTP 400) and an invalid brand (400); the app's generic file routes are closed (HTTP 403 for list and upload).
+The same route refused a non-PDF body (HTTP 400) and an invalid brand (400); the app's generic file routes are closed (HTTP 403 for list, upload, delete and any download other than a filed PDF, checked on the deployed app).
 
 {arrival}
 
@@ -508,7 +508,7 @@ User API scopes: {', '.join(a.get('user_api_scopes', []))}. Queries on governed 
 |---|---|---|---|
 | Portfolio | Chief Risk Officer | See where the book loses money, what is pending, whether the model separates risk, and whether today's data passed its checks | `gold_loan_scores`, `gold_franchise_risk_profile`, `gold_model_metrics`, `gold_data_health` via the SQL warehouse, as the user |
 | Underwriting queue | Credit officers | Filter by risk band, brand disclosure tier, status or brand; open a loan, read the three reasons and the brand's disclosure facts; record approve / restructure / decline with a note, or reopen it | Lakebase `underwriting.queue` and `queue_history` (`/api/queue...`) |
-| Franchise registry | Head of Credit, analysts | See every filing's path from landed to checked fact, open the evidence, resolve filings that need a person, upload a new FDD | `silver_franchise_registry`, `gold_franchise_risk_profile`; upload writes to the landing volume (`/api/fdd/upload`) |
+| Franchise registry | Head of Credit, analysts | See every filing's path from landed to checked fact; open any filing to see how it was read (parser output, both readers side by side, the passage cited for each fact); resolve filings that need a person; upload a new FDD | `silver_franchise_registry`, `gold_franchise_risk_profile`; upload writes to the landing volume (`/api/fdd/upload`) |
 | Ask Genie | Both | Ask in plain language; the SQL is shown under each answer | Genie Agent, as the user |
 
 ## Design choices
@@ -521,7 +521,7 @@ Finding stated in each page lead; every number has its unit, period and source; 
 `[APP]` log lines containing "error" since the current deployment started: {errors}.
 
 ## Checked by hand on the deployed app (2026-11-29, signed in as a workspace user)
-All four screens load live data. Queue: the disclosure filter and brand search return the matching loans with count and amount; a decision was saved and reopened on a test loan through the app's service principal, with the user's email in the history. Registry: facts and checks per filing. Genie: a benchmark question answered with its SQL shown.
+All four screens load live data. Queue: the disclosure filter and brand search return the matching loans with count and amount; a decision was saved and reopened on a test loan through the app's service principal, with the user's email in the history. Registry: facts and checks per filing, and the filing page (parsed tables, both readers, cited passages). Genie: a benchmark question answered with its SQL shown.
 
 ## Limits
 Checked by hand, not automated. The upload route was exercised on the same code running locally (09_orchestration.md), not on the deployed app.

@@ -61,5 +61,7 @@ GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_text TO `ad7eebe1-7826-4394-
 GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_items TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_facts TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT SELECT ON TABLE lendy_catalog.main.silver_fdd_second_reading TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
+-- lets the filing page show one filed PDF by name (the app's file policy allows nothing else to be read)
+GRANT READ VOLUME ON VOLUME lendy_catalog.main.landing TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_region_filter TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;
 GRANT EXECUTE ON FUNCTION lendy_catalog.main.f_mask_borrower TO `ad7eebe1-7826-4394-b306-c72045ba3ad4`;

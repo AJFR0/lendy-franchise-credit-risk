@@ -24,5 +24,5 @@ Each entry: the decision, the options considered, and why.
 20. **Tolerance proportional to system size.** A 20,000-outlet franchisor's own Item 20 row can be off by a handful of outlets. The arithmetic check allows 1 outlet or 0.25% of the system, and says so in the review reasons.
 21. **Judges from another model family, not tuned to pass.** MLflow LLM judges score the extraction; failures are published with the judge's reason.
 22. **Decisions flow back to Unity Catalog** without the officer's identity, so Genie can answer "what did we decline?" under the same row filter.
-23. **Upload is write-only and brand-checked.** The app can add a filing to the landing volume but cannot list or read raw files; the pipeline holds back a document that does not name the brand it was uploaded under.
+23. **Raw files stay closed, with one read.** The app can add a filing and show one filed PDF by name beside the facts read from it; it cannot list, change or read anything else in the volume. The pipeline holds back a document that does not name the brand it was uploaded under.
 24. **Not built, on purpose:** a real-time scoring endpoint (batch scoring matches a daily credit committee; the pilot adds one if the origination system needs it) and FDD facts as model inputs (the filings are newer than the resolved loans).

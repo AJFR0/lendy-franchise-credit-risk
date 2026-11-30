@@ -111,6 +111,21 @@ declare module "@databricks/appkit-ui/react" {
           cited_text: string;
         }>;
       };
+    filing_outlet_page: {
+        name: "filing_outlet_page";
+        parameters: {
+          /** STRING - use sql.string() */
+          file_name: SQLStringMarker;
+        };
+        result: Array<{
+          /** @sqlType INT */
+          outlet_table_page: number;
+          /** @sqlType BIGINT */
+          outlet_tables: number;
+          /** @sqlType DOUBLE */
+          table_confidence: number;
+        }>;
+      };
     filing_parse: {
         name: "filing_parse";
         parameters: {

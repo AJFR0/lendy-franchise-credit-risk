@@ -2,14 +2,25 @@ import { createApp, analytics, files, genie, lakebase, server } from '@databrick
 import { setupFddRoutes } from './routes/fdd-routes';
 import { setupQueueRoutes } from './routes/queue-routes';
 
+// a single PDF directly inside fdd_pdf/: no sub-folders, no path tricks, nothing else in the volume
+const FILED_PDF = /^\/?fdd_pdf\/[A-Za-z0-9._-]+\.pdf$/i;
+
 createApp({
   plugins: [
     analytics(),
     genie(),
     lakebase(),
-    // The landing volume is write-only for this app, and only through /api/fdd/upload (which runs as the app).
-    // The plugin's generic file routes are closed to users: no listing, reading or deleting raw files.
-    files({ volumes: { files: { policy: (action, _resource, user) => action === 'upload' && !!user.isServicePrincipal } } }),
+    // The landing volume stays closed to listing, deleting and generic upload: filings are added only through
+    // /api/fdd/upload (which runs as the app). One read is allowed: downloading a filed FDD PDF by its name,
+    // so the filing page can show the document next to what was extracted from it.
+    files({
+      volumes: {
+        files: {
+          policy: (action, resource, user) =>
+            (action === 'upload' && !!user.isServicePrincipal) || (action === 'download' && FILED_PDF.test(resource.path)),
+        },
+      },
+    }),
     server(),
   ],
   async onPluginsReady(appkit) {

@@ -1,6 +1,6 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, useAnalyticsQuery } from '@databricks/appkit-ui/react';
+import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle, Skeleton, useAnalyticsQuery } from '@databricks/appkit-ui/react';
 import { sql } from '@databricks/appkit-ui/js';
 import { ArrowLeft, CheckCircle2, CircleAlert, FileText, ScanText } from 'lucide-react';
 import { Chip, EmptyNote, ErrorNote, Meter, PageHeader, Source, Status, Th } from '../../components/ui-bits';
@@ -97,6 +97,7 @@ function confTone(c: number | null): Tone {
   return 'bad';
 }
 const digits = (s: string) => s.replace(/[^0-9]/g, '');
+type PdfState = { kind: 'idle' } | { kind: 'busy' } | { kind: 'shown'; url: string } | { kind: 'error'; message: string };
 
 export function FilingPage() {
   const [search] = useSearchParams();
@@ -106,12 +107,36 @@ export function FilingPage() {
   const fields = useAnalyticsQuery('filing_fields', params);
   const parse = useAnalyticsQuery('filing_parse', params);
   const elements = useAnalyticsQuery('filing_elements', params);
+  const outletPage = useAnalyticsQuery('filing_outlet_page', params);
+  const [pdf, setPdf] = useState<PdfState>({ kind: 'idle' });
+
+  useEffect(() => setPdf({ kind: 'idle' }), [file]);
+  useEffect(
+    () => () => {
+      if (pdf.kind === 'shown') URL.revokeObjectURL(pdf.url);
+    },
+    [pdf],
+  );
+  // The filed PDF is fetched as the signed-in user's request and shown from memory; the app allows this one read by file name.
+  const showPdf = async () => {
+    setPdf({ kind: 'busy' });
+    try {
+      const r = await fetch(`/api/files/files/download?path=${encodeURIComponent(`fdd_pdf/${file}`)}`);
+      if (!r.ok) throw new Error(r.status === 403 ? 'This document cannot be opened from here.' : `${r.status} ${r.statusText}`);
+      const blob = new Blob([await r.arrayBuffer()], { type: 'application/pdf' });
+      setPdf({ kind: 'shown', url: URL.createObjectURL(blob) });
+    } catch (e) {
+      setPdf({ kind: 'error', message: (e as Error).message });
+    }
+  };
 
   const row = reg.data?.find((r) => r.file_name === file);
   const p = parse.data?.[0];
   const byField = useMemo(() => new Map((fields.data ?? []).map((f) => [f.field, f])), [fields.data]);
   const tables = useMemo(() => (p?.item20_text ? parseTables(p.item20_text) : []), [p?.item20_text]);
   const isPdf = (p?.source_format ?? row?.source_format) === 'pdf';
+  const tablePage = toNum(outletPage.data?.[0]?.outlet_table_page);
+  const tableConfidence = toNum(outletPage.data?.[0]?.table_confidence);
   const secondModel = fields.data?.find((f) => f.second_reader_model)?.second_reader_model ?? 'a second model';
   const used = (k: string): string | null => {
     const v = row ? (row as Record<string, unknown>)[k] : null;
@@ -240,10 +265,32 @@ export function FilingPage() {
         </Card>
       </div>
 
+      {isPdf && file && (
+        <Card>
+          <CardHeader>
+            <CardTitle>The filed document</CardTitle>
+            <CardDescription>
+              The PDF exactly as filed with the state regulator{tablePage ? `, opened at page ${fmtInt(tablePage)}, where the outlet tables start` : ''}. Compare it with what the parser returned below.
+              {tableConfidence !== null && ` The parser's confidence in those tables: ${tableConfidence.toFixed(2)}.`}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            {pdf.kind !== 'shown' && (
+              <Button variant="outline" onClick={() => void showPdf()} disabled={pdf.kind === 'busy'}>
+                <FileText className="h-4 w-4" /> {pdf.kind === 'busy' ? 'Opening…' : 'Show the filed PDF'}
+              </Button>
+            )}
+            {pdf.kind === 'error' && <ErrorNote message={pdf.message} />}
+            {pdf.kind === 'shown' && <iframe title="The filed disclosure document" src={`${pdf.url}#page=${tablePage ?? 1}`} className="h-[72vh] w-full rounded-md border" />}
+            <Source>The landing volume, fdd_pdf/{file}. The app can show one filed PDF by name; it cannot list or change the volume.</Source>
+          </CardContent>
+        </Card>
+      )}
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <Card className="min-w-0 lg:col-span-3">
           <CardHeader>
-            <CardTitle>4 · Item 20 as the parser returned it</CardTitle>
+            <CardTitle>{isPdf ? '4 · Item 20 as the parser returned it' : '4 · Item 20 as it arrived'}</CardTitle>
             <CardDescription>
               {isPdf
                 ? 'The outlet tables from the filing, as structured rows. Long state-by-state tables are condensed to their header and total rows. The highlighted row is the one the accepted counts came from.'

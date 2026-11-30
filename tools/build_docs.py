@@ -21,7 +21,7 @@ def pct(v):
 
 values = dict(h)
 values.update(
-    top_rate_pct=pct(h["top_rate"]), test_rate_pct=pct(h["test_rate"]), cap_pct=pct(h["cap"]), cap_base_pct=pct(h["cap_base"]),
+    top_rate_pct=pct(h["top_rate"]), top_rate_base_pct=pct(h["top_rate_base"]), test_rate_pct=pct(h["test_rate"]), cap_pct=pct(h["cap"]), cap_base_pct=pct(h["cap_base"]),
     chargeoffs_fmt=n(h["chargeoffs"]), resolved_fmt=n(h["resolved"]), loans_landed_fmt=n(h["loans_landed"]),
     lost_bn=f"{float(h['lost_musd']) / 1000:.2f}", pending_low_fmt=n(h["pending_low"]),
     ex_outlets_start_fmt=n(h["ex_outlets_start"]), ex_outlets_end_fmt=n(h["ex_outlets_end"]),
